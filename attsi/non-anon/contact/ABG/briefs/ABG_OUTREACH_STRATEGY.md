@@ -1,1 +1,0 @@
-Same letter as [ABG_OUTREACH_STRATEGY.md](../ABG_OUTREACH_STRATEGY.md).

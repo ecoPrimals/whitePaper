@@ -1,1 +1,0 @@
-Same letter as [COMPUTE_OFFER_SKETCH.md](../COMPUTE_OFFER_SKETCH.md).

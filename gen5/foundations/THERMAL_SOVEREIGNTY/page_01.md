@@ -1,0 +1,854 @@
+# THERMAL SOVEREIGNTY — page 1 of 2
+
+# Energy Sovereignty — Unified Energy Accounting for a Sovereign Mesh
+
+**Date**: Jun 27, 2026 (expanded Jun 28)
+**Status**: Concept — architectural vision, hardware planning stage
+**Lineage**: gen4/economics/THE_FLYWHEEL §sunCloud → gen5/foundations/KDERM_DIDERM_ENVELOPE → topology/physical
+**Wave**: 128
+
+---
+
+## Thesis
+
+There is no "waste heat." There is no "electricity" vs "heat" vs "compute." There is only **energy in different forms**, flowing through the system at different conversion efficiencies. The ecosystem is an energy transformer: sunlight becomes electricity becomes computation becomes information + thermal energy becomes stored heat becomes hot water, warmth, craft.
+
+Every conversion has a cost (2nd law of thermodynamics). But the insight is: **you don't need to convert back if you have enough sinks.** The system's job is to find the highest-value use for energy at each stage, and store it in the cheapest form until needed.
+
+The biological metaphor: a cell doesn't distinguish between "ATP energy" and "heat energy" and "chemical gradient energy" — it's all one coupled system. Mitochondria, proton gradients, conformational changes, metabolic heat — the cell uses every form where it has value. So do we.
+
+---
+
+## The Unified Energy Model
+
+### Energy Is One Thing — But Two Kinds
+
+There's one energy. But it has two *qualities*:
+
+**Ordered energy (electricity)** — flows on wires, does precise work, fully convertible. This is the FUEL. It enters the system from outside (grid, solar) or is generated internally (TEG, Stirling). It's like gasoline: concentrated, directional, you buy it, you burn it once, and it's gone (converted to heat). You can't "find" electricity lying around in your system — it must be generated or purchased.
+
+**Disordered energy (heat)** — fills volumes, flows through mass, moves by conduction/convection/radiation. This is the MEDIUM. It's what electricity becomes after it does work. It's everywhere, it's the natural end-state of all energy, it flows "downhill" (hot→cold) for free. You can't easily convert it back to electricity (5-25% efficiency). It's like water after the dam: spread out, low-grade, but still useful if you have channels for it.
+
+```
+ELECTRICITY                              HEAT
+(ordered, wired, fuel)                   (disordered, volumetric, medium)
+──────────────────────                   ─────────────────────────────────
+• Travels on wires                       • Fills space, moves through mass
+• 100% convertible to any form           • Only 5-25% convertible back to elec
+• Must be generated or bought            • Exists naturally (ambient is heat)
+• Instantaneous (speed of light)         • Slow (conduction, convection)
+• Doesn't "store" well (LFP: $500/kWh)  • Stores cheaply (sand: $10/kWh)
+• Precise (runs motors, chips, lights)   • Diffuse (warms volumes, grows plants)
+• Like gasoline: burn once               • Like water: flows, fills, soaks
+• The INPUT to the system                • The MEDIUM of the system
+• You pay for this                       • You get this for free (from the input)
+```
+
+**The relationship:**
+```
+Grid/Solar ──→ ELECTRICITY ──→ Compute ──→ HEAT ──→ (...useful sinks...)
+   (fuel)        (ordered)      (work)     (disordered)    (value)
+                    │                          │
+                    │   100% conversion →      │
+                    │   (trivial, irreversible)│
+                    │                          │
+                    │   ← 5-25% conversion     │
+                    │   (hard, expensive,      │
+                    │    requires engine)       │
+                    └──────────────────────────┘
+```
+
+Electricity is coal. Heat is the fire after you burn the coal. You can't un-burn coal easily (heat→electricity is hard). But the fire is still useful — you just need the right hearth for it.
+
+**In our system**: electricity enters from the grid (or solar). It does one job — run compute. Then it's done. It BECOMES heat. Everything after that point is thermal engineering — routing the heat to where it has value. The electricity chapter is short (buy it, spend it on compute). The heat chapter is long (capture, store, route, cascade, dissipate usefully).
+
+### So Where Is Electricity in the Physical System?
+
+```
+                         ELECTRICITY LAYER (wired, point-to-point)
+                         ═══════════════════════════════════════════
+     Grid ────────────── Main Panel ─────── Subpanels ──── Outlets
+     (200A service)         │                    │            │
+                            │                    │            ├── Compute racks
+     Solar (future) ───── Inverter ──── LFP ────┘            ├── Heat pump compressor
+                            │           Battery               ├── Water pump (loops)
+                            │           (time-shift           ├── Fans (exhaust ducting)
+                            │            electricity)         ├── Sensors (ESP32)
+                            │                                 └── LED grow lights (if needed)
+                            │
+                            └──── Net meter (grid export when excess)
+
+                         HEAT LAYER (volumetric, flows through mass)
+                         ═══════════════════════════════════════════
+                         Exists EVERYWHERE after electricity is spent.
+                         Not wired. Not point-to-point.
+                         Moves through: air, water, glycol, sand, copper, soil, concrete
+                         Stored in: sand battery, water tank, ground loop, thermal mass
+                         Routed by: pipes, ducts, pumps, dampers, insulation (lack of = flow)
+```
+
+Electricity is the **nervous system** — thin wires, precise signals, fast, expensive, directional.
+Heat is the **circulatory system** — thick pipes, bulk flow, slow, cheap, volumetric.
+
+Both carry energy. But they move differently, store differently, and cost differently. The system needs both: electricity to GENERATE the heat (via compute), and thermal infrastructure to DISTRIBUTE and USE the heat.
+
+### What Electricity Pays For (and What Heat Provides for Free)
+
+| Electricity pays for... | Heat provides for free... |
+|------------------------|--------------------------|
+| Running the CPUs/GPUs (compute work) | Warming the garage (just exhaust) |
+| Running the heat pump compressor (~50-150W) | Hot water at COP 10 (10× the pump's input) |
+| Running circulation pumps (~10-30W) | Moving thermal mass through pipes |
+| Running fans for exhaust ducting (~5-20W) | Natural convection (hot air rises) |
+| Running sensors/ESP32 (~2-5W) | Temperature gradients (physics does the measuring) |
+| **Total overhead: ~70-300W** | **Total delivered: 500-2500W thermal** |
+
+The ratio: you spend **70-300W of ordered energy** (electricity for pumps/fans/sensors) to capture and route **500-2500W of disordered energy** (heat from compute). That's a system-level COP of 3-8×. You're getting 3-8 watts of useful thermal output for every watt you spend on the thermal infrastructure.
+
+The compute electricity itself (~515W) isn't "spent" on thermal — it's spent on COMPUTE (information is the primary product). The heat is the free byproduct. The 70-300W overhead is the cost of CAPTURING that byproduct instead of venting it.
+
+### Adding Energy vs Routing Energy
+
+```
+ADDING ENERGY (costs money):        ROUTING ENERGY (costs almost nothing):
+  • Grid electricity ($0.12/kWh)       • Opening/closing a damper
+  • Solar install (capital cost)       • Turning a valve
+  • LFP battery (capital cost)         • Starting a pump (10-30W)
+  • Resistance boost (kWh for kWh)     • Insulation (one-time install)
+                                       • Gravity (water flows downhill)
+                                       • Convection (hot air rises)
+                                       • Conduction (heat moves through copper)
+```
+
+Your grid meter measures what you ADD. Everything after the meter is routing — and routing is nearly free. The whole thermal system's operating cost is the small electricity overhead for pumps and fans (~$5-20/month). The heat itself is a gift from compute that you were already paying for.
+
+### Energy Is One Thing (continued)
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    THE ENERGY GRAPH                              │
+│                                                                 │
+│  SOURCES              TRANSFORMS             SINKS              │
+│  ───────              ──────────             ─────              │
+│                                                                 │
+│  Sunlight ──→ PV ──→ Electricity ──→ Compute ──→ Information   │
+│                           │              │                      │
+│                           │              └──→ Heat (45-60°C)    │
+│                           │                      │              │
+│                           ├──→ Battery (LFP)     ├──→ DHW       │
+│                           │    (electrical        ├──→ Space     │
+│                           │     store)            ├──→ Sauna    │
+│                           │                      ├──→ Kiln      │
+│                           │                      └──→ Sand      │
+│                           │                          (thermal   │
+│  Grid ────────────────────┤                           store)    │
+│                           │                              │      │
+│                           │    ┌─────────────────────────┘      │
+│                           │    │                                │
+│                           │    ▼                                │
+│                           │  Thermoelectric / Stirling ──→ ε   │
+│                           │  (heat → electricity, η≈5-15%)     │
+│                           │                                     │
+│  Natural Gas ──→ Combustion ──→ Heat ──→ (same sinks)          │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### Conversion Efficiencies (The "Exchange Rates")
+
+Every energy conversion has a rate. These are the physics-dictated exchange rates in our system:
+
+| Conversion | Efficiency (η) | Notes |
+|-----------|----------------|-------|
+| Solar → Electricity (PV) | 18-22% | Modern panels, roof-mounted |
+| Electricity → Compute | ~100% | All electricity becomes heat eventually |
+| Electricity → Stored Electricity (LFP) | 90-95% | Round-trip, excellent |
+| Electricity → Heat (resistance) | 100% | Perfect but wasteful of high-grade energy |
+| Electricity → Heat (heat pump) | 300-600% (COP) | Moves existing heat, doesn't create it |
+| Compute → Heat | 100% | Thermodynamics: all compute becomes heat |
+| Heat → Stored Heat (sand) | 85-95% | Insulation losses over time |
+| Heat → Electricity (Stirling) | 5-15% | Low-grade source, small delta-T |
+| Heat → Electricity (TEG) | 3-8% | Thermoelectric generators, solid-state |
+| Heat → Electricity (ORC) | 10-20% | Organic Rankine Cycle, best for <200°C |
+| Stored Heat → Use (DHW/space) | 90-98% | Direct thermal application |
+
+### The Key Insight: Directionality Matters
+
+```
+Electricity → Heat:    100% efficient (trivial, always possible)
+Heat → Electricity:    5-20% efficient (hard, expensive, Carnot-limited)
+```
+
+This asymmetry means: **once energy is heat, it's cheapest to USE it as heat.** Converting back to electricity is possible (gives you the baseline accounting unit) but you lose 80-95% in the conversion. So the strategy is:
+
+1. **Use electricity for things that REQUIRE electricity** (compute, lighting, motors)
+2. **Let the waste heat serve thermal needs** (DHW, space, wellness)
+3. **Store excess electricity AS electricity** (LFP battery) when you need time-shift for compute
+4. **Store excess heat AS heat** (sand/water) when you need time-shift for thermal sinks
+5. **Only convert heat→electricity as last resort** (emergency power, proof of concept, accounting baseline)
+
+---
+
+## Energy Accounting in Unified Units
+
+Everything can be expressed in kWh for comparison, even if you'd never actually convert between forms in practice:
+
+| Energy Store | Capacity | Cost/kWh stored | Lifetime Cycles | Round-trip η |
+|-------------|----------|-----------------|-----------------|-------------|
+| LFP Battery (electrical) | 10 kWh | $400-600/kWh | 4,000-6,000 | 92% |
+| Sand Battery (thermal) | 25 kWh per 500kg | $8-20/kWh | ∞ | 90% (as heat) |
+| Water Tank (thermal) | 4.6 kWh per 100L @40°C rise | $10-30/kWh | ∞ | 85% |
+| Concrete Slab (thermal) | ~1 kWh per 1000kg @1°C | $1-5/kWh | ∞ | 70-80% |
+| Hydrogen (chemical) | 33 kWh/kg | $800-1500/kWh (system) | ∞ | 30-40% |
+
+**Sand is 20-50× cheaper per kWh than lithium for thermal storage.** The tradeoff: you can only get heat back out (not electricity without massive loss). But if your thermal sinks are large enough — and ours are (DHW, sauna, space heating, kiln) — that's fine.
+
+### The "Convert Back" Baseline
+
+If you DID want to convert sand battery heat back to electricity (to establish a unified accounting baseline):
+
+- 25 kWh thermal in sand × 10% ORC efficiency = **2.5 kWh electrical equivalent**
+- 25 kWh thermal in sand × 5% TEG efficiency = **1.25 kWh electrical equivalent**
+
+This gives you the "real" stored value in electricity-equivalent terms. But you'd never actually do this conversion unless you needed emergency power — the thermal use value is 5-10× higher than the electrical conversion value.
+
+### The Correct Mental Model
+
+Think of it like currency:
+- **Electricity** = US dollars (universally convertible, high-grade, expensive to store)
+- **High-temp heat (200-400°C)** = gold bars (cheap to store, hard to spend as dollars, high intrinsic value for specific uses)
+- **Low-temp heat (40-60°C)** = raw materials (nearly free, immediately useful if you have a use, worthless if you don't)
+- **Information (compute output)** = intellectual property (the actual product, what you're building for)
+
+The ecosystem produces dollars (electricity → compute → IP) and gold bars (waste heat → sand) simultaneously. Smart accounting means spending each currency where it has most value.
+
+---
+
+## The Physics
+
+### Compute Heat Output (Steady State)
+
+| Source | TDP (W) | Annual kWh (24/7) | Annual BTU |
+|--------|---------|--------------------|----|
+| RTX 5070 (ironGate) | 250 | 2,190 | 7.47M |
+| RTX 5090 (northGate) | 450 | 3,942 | 13.4M |
+| sporeGate tower | 125 | 1,095 | 3.74M |
+| eastGate tower | 200 | 1,752 | 5.98M |
+| Additional towers (3-house mesh) | 200-600 | 1,752-5,256 | — |
+| **Total (current 4-gate)** | **~1,025** | **~8,979** | **~30.6M** |
+
+A typical home water heater uses ~4,500 kWh/year. A 4-gate garage rack generates **2× that** in waste heat alone. The question is not whether there's enough energy — it's whether we capture it efficiently.
+
+### Heat Pump COP — Where the Bath Equalizes
+
+A heat pump doesn't create heat — it **moves** it from source to sink using electricity as the mover. COP (Coefficient of Performance) is the ratio: how many kWh of heat delivered per kWh of electricity consumed.
+
+**COP > 1 means you're getting "free" energy** (moving ambient/exhaust heat that already exists).
+**COP = 1 means you've equalized** — no better than a resistance heater.
+**COP < 1 is impossible for a heat pump** (but system overhead/parasitic losses can make the *effective* COP < 1).
+
+#### The Carnot Limit (Physics Maximum)
+
+```
+COP_carnot = T_hot / (T_hot - T_source)    [temperatures in Kelvin]
+```
+
+Real heat pumps achieve 40-60% of Carnot. Our source is compute exhaust at ~50°C (323K).
+
+#### COP vs Target Temperature (Source: 50°C Compute Exhaust)
+
+| Target Sink | T_hot (K) | Carnot COP | Real COP (50% Carnot) | kWh heat per kWh elec | Verdict |
+|------------|-----------|-----------|----------------------|----------------------|---------|
+| Space heating (25°C) | 298 | — | — | — | Exhaust IS the heating (no pump needed) |
+| DHW preheat (45°C) | 318 | — | — | — | Exhaust IS hotter (direct exchange) |
+| **DHW (55°C)** | **328** | **65.6** | **~12** | **12 kWh heat / 1 kWh elec** | **Absurd efficiency — 5°C lift** |
+| DHW (60°C) | 333 | 33.3 | **~10** | **10:1** | Still excellent |
+| Hot tub (40°C) | 313 | — | — | — | Below source, no pump needed |
+| Sauna feed (70°C) | 343 | 17.2 | **~7** | **7:1** | Great |
+| Sauna (80°C) | 353 | 11.8 | **~5.5** | **5.5:1** | Good |
+| Sand battery (100°C) | 373 | 7.5 | **~3.5** | **3.5:1** | Solid |
+| Sand battery (150°C) | 423 | 4.2 | **~2.1** | **2.1:1** | Still worth it |
+| Sand battery (200°C) | 473 | 3.2 | **~1.6** | **1.6:1** | Marginal gain over resistance |
+| Sand battery (300°C) | 573 | 2.3 | **~1.2** | **1.2:1** | Barely beats resistance |
+| **EQUILIBRIUM (~370°C)** | **~643** | **2.0** | **~1.0** | **1:1** | **Bath equalized — resistance is simpler** |
+| Kiln (600°C) | 873 | 1.6 | ~0.8 effective | <1:1 | **Use resistance** |
+
+#### The Equalization Point
+
+**The bath equalizes at ~370°C target temperature** (with 50°C source). Above that, the heat pump offers no efficiency advantage over just dumping electricity into resistive coils in the sand.
+
+```
+ZONE MAP:
+
+   Source: 50°C (compute exhaust)
+   ─────────────────────────────────────────────────────────────────
+   
+   25°C         55°C        80°C       150°C      370°C      600°C+
+   ├─────────────┼───────────┼──────────┼──────────┼──────────┤
+   │   FREE      │  COP 10+  │  COP 5   │  COP 2   │  COP 1   │ RESISTANCE
+   │ (no pump    │ (absurd   │ (great)  │ (worth   │ (equals  │ (just use
+   │  needed,    │  gains,   │          │  it for  │  line,   │  coils)
+   │  exhaust    │  DHW is   │          │  storage)│  use     │
+   │  alone)     │  nearly   │          │          │  either) │
+   │             │  free)    │          │          │          │
+   └─────────────┴───────────┴──────────┴──────────┴──────────┘
+```
+
+#### What This Means Practically
+
+1. **DHW (55-60°C)**: COP 10-12. For every 1 kWh powering the heat pump, you get 10-12 kWh of hot water. Your compute exhaust does almost all the work — the pump just lifts it 5-10°C. **This is essentially free hot water.**
+
+2. **Sauna (70-80°C)**: COP 5-7. Still an incredible ratio. 1 kWh of electricity delivers 5-7 kWh of thermal energy to the sauna. **80% of your sauna heat comes from compute waste.**
+
+3. **Sand battery (100-150°C)**: COP 2-3.5. Every kWh of pump electricity stores 2-3.5 kWh. **The sweet spot for long-term storage.** Enough temperature for overnight DHW delivery, space heating, and kiln preheat.
+
+4. **Sand battery (200-370°C)**: COP 1.2-1.6. Marginal gain. **Use resistance heating above 200°C** — it's simpler, cheaper hardware, and you only lose 20-40% vs the pump. The sand itself doesn't care how the heat got there.
+
+5. **Above 370°C**: Resistance only. The heat pump adds nothing. For kiln/furnace, just run power through coils in the sand or directly in the kiln.
+
+#### The Hybrid Strategy
+
+The optimal system uses the heat pump WHERE it has leverage, and resistance WHERE it doesn't:
+
+```
+Compute exhaust (50°C)
+    │
+    ▼
+Heat Pump (targets 100-150°C sweet spot)
+    │
+    ├──→ Water buffer (55-60°C) ──→ DHW (COP 10-12, essentially free)
+    │
+    └──→ Sand battery (100-150°C, COP 2-3.5) ──→ stores thermal energy
+              │
+              ▼
+         Resistance boost (when needed)
+              │
+              ├──→ Sand to 200-400°C (for kiln preheat)
+              └──→ Sauna boost past 80°C (small top-off)
+```
+
+The heat pump does the heavy lifting up to 150°C (where it has 2-3.5× leverage). Resistance handles the last mile above that (where the pump's advantage vanishes). You get the best of both: efficiency where it matters, simplicity where it doesn't.
+
+#### The Ratio: Thermal Energy vs Electrical Input
+
+For our steady-state system (~515W compute exhaust, heat pump running):
+
+| Heat Pump Target | Pump Power Needed | Heat Delivered | Ratio (Heat:Elec) | Monthly Elec Cost (@$0.12) |
+|-----------------|-------------------|----------------|-------------------|----------------------------|
+| DHW (55°C) | ~43W | 515W thermal | **12:1** | $3.10 |
+| Sand (100°C) | ~147W | 515W thermal | **3.5:1** | $10.60 |
+| Sand (150°C) | ~245W | 515W thermal | **2.1:1** | $17.60 |
+| Sand (200°C) | ~322W | 515W thermal | **1.6:1** | $23.20 |
+
+**To capture ALL 515W of compute waste heat into a 100°C sand battery**: costs ~147W of additional electricity = **$10.60/month**. That stored heat is worth ~$40-60/month in displaced DHW + space heating. **Net gain: $30-50/month from a $10 electricity investment.**
+
+For DHW alone (55°C target): costs **$3.10/month** in pump electricity to deliver **$40-50/month worth of hot water**. That's a **13:1 return on energy invested.**
+
+---
+
+## Architecture: The Thermal Cascade
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  GARAGE (insulated, year-round)                          │
+│                                                          │
+│  ┌─────────────────────┐                                 │
+│  │  Compute Rack        │                                 │
+│  │  (towers, GPUs)      │──── exhaust air (45-60°C) ────┐│
+│  │  ~1-2 kW steady      │                               ││
+│  └─────────────────────┘                               ││
+│                                                         ▼│
+│  ┌──────────────────────────────────────────────────────┐│
+│  │  Heat Pump (air-to-water)                            ││
+│  │  Source: rack exhaust duct                           ││
+│  │  Sink: insulated water tank (60-80°C)               ││
+│  │  COP: 4-6 (elevated source advantage)               ││
+│  └────────────────────────┬─────────────────────────────┘│
+│                           │                              │
+└───────────────────────────┼──────────────────────────────┘
+                            │
+              ┌─────────────┼─────────────────┐
+              ▼             ▼                  ▼
+    ┌──────────────┐ ┌──────────────┐ ┌──────────────────┐
+    │ Domestic Hot  │ │ Sauna / Hot  │ │ Kiln / Furnace   │
+    │ Water (DHW)   │ │ Tub          │ │ (arts + crafts)  │
+    │ 50-60°C       │ │ 70-90°C      │ │ 200-1200°C       │
+    │ replaces gas  │ │ wellness     │ │ (boosted by      │
+    │ water heater  │ │ + social     │ │  resistance when │
+    │               │ │              │ │  needed)          │
+    └──────────────┘ └──────────────┘ └──────────────────┘
+```
+
+### Thermal Sinks (by temperature tier)
+
+| Tier | Application | Temp Range | Feasibility from Compute Waste |
+|------|-------------|-----------|-------------------------------|
+| T1 | Space heating (garage) | 20-25°C | **Trivial** — rack exhaust alone |
+| T2 | Domestic hot water | 50-60°C | **Direct** — heat pump from exhaust |
+| T3 | Sauna | 70-90°C | **Heat pump + small boost** |
+| T4 | Kiln/furnace preheat | 200-600°C | **Preheat only** — resistance tops off |
+| T5 | High-temp kiln (ceramics) | 800-1200°C | Preheat saves 15-30% energy |
+
+### Lossy Sinks — Intentional Dissipation into Useful Work
+
+Not all thermal sinks need to be "efficient." Some applications intentionally dissipate heat into the environment — but that dissipation IS the purpose. These are **lossy by design**, and the "loss" is the product.
+
+| Sink | Temp Needed | How It Works | Annual Value |
+|------|------------|--------------|-------------|
+| **Heated driveway** | 2-5°C above freezing | Hydronic loop (glycol) under pavement | No shoveling, no salt, no ice injuries |
+| **Greenhouse (soil warming)** | 18-25°C soil | Buried PEX loop, low-grade heat | Year-round growing in Michigan climate |
+| **Greenhouse (air warming)** | 15-25°C air | Hydronic radiator or fan coil | Tropical plants in Zone 5 |
+| **Hot tub / soaking pool** | 38-42°C | Direct buffer tank feed | Wellness, zero operating cost |
+| **Sidewalk / patio de-icing** | 2-5°C above ambient | Embedded PEX under concrete | Safety, no chemical runoff |
+| **Root cellar climate control** | 10-15°C, stable | Low-rate hydronic + insulation | Food storage, fermentation |
+| **Aquaponics / fish tank** | 24-28°C water | Heat exchanger from buffer | Tropical fish + vegetables |
+| **Mushroom fruiting room** | 18-22°C, 90% RH | Gentle hydronic + humidifier | Year-round gourmet/medicinal mushrooms |
+| **Pottery drying room** | 30-40°C, low RH | Rack exhaust directly ducted | Consistent greenware drying |
+| **Fermentation chamber** | 18-35°C (controlled) | Small hydronic loop, thermostat | Beer, kombucha, tempeh, miso |
+
+#### The Greenhouse Case (Detailed)
+
+Michigan is Zone 5b (-15°F to -10°F winter lows). A passive greenhouse is useless from November to March. But a compute-heated greenhouse changes the math:
+
+```
+Heat loss through greenhouse envelope (worst case, -15°F outside, 65°F inside):
+  - 200 sq ft glazing × U-value 0.5 × 80°F delta = 8,000 BTU/hr ≈ 2,340W
+
+Our compute steady state: 515W (raw exhaust) → heat pump → 515W × COP 3-5 = 1,500-2,500W thermal
+
+Compute alone keeps a small greenhouse (100-120 sq ft) above freezing year-round.
+With supplemental insulation (double-wall polycarbonate): covers a 200 sq ft greenhouse to 50-55°F.
+With resistance boost (500W): tropical temps (70-75°F) in a 150 sq ft space.
+```
+
+**Result**: a 10×15 ft greenhouse running tropical temps year-round in Michigan, powered primarily by compute waste heat. Grow citrus, peppers, tropical herbs, starts for spring garden — in January.
+
+Cost to operate: ~$5-15/month for the heat pump + small resistance boost. Equivalent greenhouse heating with electric or propane: $80-150/month in winter.
+
+#### The Driveway Case (Detailed)
+
+A heated driveway uses glycol loops embedded in or under the pavement surface. It only needs to keep the surface 2-5°C above freezing — extremely low-grade heat.
+
+```
+Typical heated driveway (2-car, 400 sq ft):
+  - Heat loss: ~50 BTU/hr/sqft × 400 = 20,000 BTU/hr ≈ 5,860W at peak snow
+  - BUT: you only need it during precipitation events (maybe 200 hrs/year)
+  - Annual energy: 5,860W × 200h = 1,172 kWh
+
+Our sand battery at 100-150°C can time-shift compute heat to discharge during storms.
+A 500kg sand battery stores ~25 kWh = enough for 4+ hours of driveway de-icing per charge.
+Recharges overnight from compute exhaust.
+```
+
+**Result**: no shoveling, no salt damage, no slip injuries — powered by compute waste heat stored in sand, discharged on demand. Annual cost: effectively $0 (sand recharges from compute exhaust regardless).
+
+#### The Key Insight: "Lossy" = "Useful"
+
+These sinks are thermodynamically lossy — the heat eventually escapes to ambient. But that's fine because:
+
+1. The heat was **already waste** — it was going to ambient anyway
+2. The intermediate step (warm driveway, warm soil, warm water) **IS the product**
+3. The "loss" happens after the useful work is extracted
+4. Low-temperature sinks have the **highest COP** (less pump work needed)
+
+This inverts the normal engineering priority. Traditional systems minimize loss. We **maximize useful intermediate states** before the inevitable dissipation to ambient. Every joule passes through as many useful forms as possible on its way to entropy.
+
+```
+Traditional: Electricity → Compute → Heat → VENT (waste)
+
+Sovereign:   Electricity → Compute → Heat → DHW → (used, "lost" to drain)
+                                          → Greenhouse soil → (grows food, "lost" to ground)
+                                          → Driveway → (melts ice, "lost" to air)
+                                          → Sand battery → Sauna → ("lost" to bodies + air)
+                                          → Kiln → (fires clay, "lost" to art)
+                                          ...eventually all → ambient
+                                          But every intermediate step extracted value.
+```
+
+---
+
+### Lineage: gen4/architecture/GPU_HEAT_RECOVERY_OPERATIONS.md
+
+This concept was first articulated in gen4 as "Science as Space Heating" — the idea that a GPU running WDM simulations produces identical Joules to a GPU mining crypto, but the OUTPUT has scientific value. That document calculated seasonal heating offsets for 5 active GPUs in a Michigan climate.
+
+What's new in gen5: we're no longer just offsetting HVAC. We're building a **multi-sink thermal distribution system** where compute waste heat is the ONLY heat source for multiple applications simultaneously. The gen4 document was "hey, your GPU heats the room." The gen5 system is "your GPU heats the house, the water, the greenhouse, the driveway, the sauna, and dries your pottery — and the room is just one stop on the cascade."
+
+---
+
+## The One Machine — Why AC, Refrigerators, and Heat Pumps Are the Same Thing
+
+### The Conceptual Barrier
+
+Heat pumps, air conditioners, and refrigerators feel like different things. They're not. They are **literally the same machine**. The only difference is which side you're standing on and which side you care about.
+
+Think of it this way: a river flows downhill (heat flows from hot to cold — that's natural, free, entropy). A water pump moves water uphill (a heat pump moves heat from cold to hot — that costs energy, fights entropy). The pump doesn't care which direction you point it. It just moves fluid from one side to the other.
+
+### The One Machine, Three Names
+
+```
+    ┌─────────────────────────────────────────────────────┐
+    │           THE REFRIGERATION CYCLE                    │
+    │           (one machine, one physics)                 │
+    │                                                     │
+    │   COLD SIDE ←──── compressor ────→ HOT SIDE        │
+    │   (absorbs heat)    (does work)    (rejects heat)   │
+    │                                                     │
+    │   Refrigerant evaporates          Refrigerant       │
+    │   on this side (absorbs           condenses on      │
+    │   energy from surroundings)       this side (dumps  │
+    │                                   energy to         │
+    │                                   surroundings)     │
+    └─────────────────────────────────────────────────────┘
+
+    WHAT WE CALL IT depends on which side we care about:
+
+    ┌─────────────────┬──────────────────┬─────────────────────┐
+    │ Name            │ Which side we     │ What happens to the │
+    │                 │ care about        │ other side           │
+    ├─────────────────┼──────────────────┼─────────────────────┤
+    │ REFRIGERATOR    │ COLD side        │ Hot side vents to    │
+    │                 │ (keep food cold)  │ kitchen (those coils │
+    │                 │                  │ on the back are warm) │
+    ├─────────────────┼──────────────────┼─────────────────────┤
+    │ AIR CONDITIONER │ COLD side        │ Hot side vents to    │
+    │                 │ (keep house cool) │ outdoors (the loud   │
+    │                 │                  │ unit outside is hot)  │
+    ├─────────────────┼──────────────────┼─────────────────────┤
+    │ HEAT PUMP       │ HOT side         │ Cold side takes from │
+    │ (heating mode)  │ (warm the house) │ outdoors (or exhaust)│
+    ├─────────────────┼──────────────────┼─────────────────────┤
+    │ HEAT PUMP       │ COLD side        │ Hot side dumps to... │
+    │ (cooling mode)  │ (cool the house) │ where? (this is the  │
+    │                 │ = it's just AC   │ interesting question) │
+    └─────────────────┴──────────────────┴─────────────────────┘
+```
+
+**Your fridge is heating your kitchen right now.** Feel the coils on the back — they're warm. That's the "waste" heat from making the inside cold. An AC unit is heating the outdoors right now. That's the "waste" from making the inside cold.
+
+A heat pump in heating mode is **cooling the outdoors** (or cooling the compute exhaust) to warm your water. In summer, you flip it: now it cools the garage and the "waste" heat goes... somewhere useful.
+
+### The Analogy (Your Photon/Sound Bridge)
+
+You said photons of light make sense but sound waves (also energy quanta) are less salient. Same thing here:
+
+- **Heating mode** = light (obvious, you feel the warmth, you see the output)
+- **Cooling mode** = sound (same physics in reverse, less visually obvious, but identical mechanism)
+
+Both are "move energy from A to B using a compressor cycle." Just like both light and sound are "oscillating field propagating through a medium." The physics doesn't change. Your vantage point does.
+
+### What "Cold" Actually Is
+
+There is no such thing as "cold." Cold is the **absence of heat**. You can't pump cold into a room. You can only **pump heat OUT of a room**. When you remove heat, what remains is cooler.
+
+Your AC isn't making cold. It's a heat pump that moves heat from inside → outside. The inside gets cooler because heat was removed. The outside gets warmer (your AC condenser is blowing hot air — that's YOUR heat being dumped outside).
+
+---
+
+## Seasonal Dynamics — Summer Strategy
+
+### The Summer Problem
+
+In winter, compute heat is a gift. In summer, it's a tax — you're paying the AC to fight it. Standard approach: AC removes garage heat → dumps outdoors → meter spins.
+
+### The Sovereign Summer Approach
+
+Instead of fighting compute heat with AC (paying to dump heat you paid to create), **route it somewhere useful**:
+
+```
+SUMMER HEAT ROUTING:
+
+Compute exhaust (50°C)
+    │
+    ├──→ DHW heat pump (you STILL need hot water in summer)
+    │    COP 10-12 at this delta — essentially free hot water year-round
+    │    This absorbs ~40-60% of exhaust heat usefully
+    │
+    ├──→ Hot tub / pool heating (summer use)
+    │    Direct exchange, no pump needed (exhaust > pool temp)
+    │
+    ├──→ Sand battery (bank it for fall/winter)
+    │    Store summer surplus for November driveway de-icing
+    │    "Charging" the seasonal battery from free summer compute waste
+    │
+    ├──→ Ground loop (geothermal banking)
+    │    Pump heat INTO the ground in summer (pre-warms it for winter extraction)
+    │    This is literal seasonal thermal banking — deposit summer, withdraw winter
+    │
+    └──→ Exterior vent (last resort, passive)
+         Open the garage damper, exhaust convects outside
+         Zero energy cost, no AC fighting it
+         The garage is vented like a car port in summer
+```
+
+### The Summer Economics
+
+| Strategy | What happens | Cost | Notes |
+|----------|-------------|------|-------|
+| **Do nothing** (vent outside) | Open damper, hot air exits garage | $0 | Garage is warm but not lived-in |
+| **DHW capture** (year-round) | Heat pump feeds hot water tank | $3/mo | You always need hot water — even in July |
+| **Sand banking** | Charge sand battery for winter | $10/mo | "Free" winter driveway/heating pre-banked |
+| **Ground banking** | Pump into ground loop | $5-10/mo | Raises ground temp for winter heat pump boost |
+| **AC fight** (current, bad) | AC removes compute heat + ambient | $50-100/mo | Paying to remove heat you paid to create |
+
+**The key move**: in summer, your minimum viable strategy is just **vent the garage** (open the damper, let hot air exit naturally) and **keep DHW capture running** (because you always need hot water, and at COP 10-12 it costs nothing). You stop fighting the heat and let it leave through the easiest path — while still skimming value (hot water) on the way out.
+
+### Reversible Heat Pump in Context
+
+A **reversible heat pump** (what most modern mini-split heat pumps are) has a valve that swaps which coil is "inside" and which is "outside." In winter it heats. In summer it cools. Same compressor, same refrigerant, same coils — just reversed flow.
+
+In our system:
+
+```
+WINTER MODE:
+    [Compute exhaust] → HEAT PUMP → [Hot water tank / sand / house]
+    Source: 50°C exhaust (abundant, free)
+    Sink: wherever you need heat
+    Result: "free" heating from compute waste
+
+SUMMER MODE (reversed):
+    [Garage air] → HEAT PUMP → [Hot water tank / ground loop / pool]
+    Source: garage air (being cooled = AC effect)
+    Sink: somewhere heat has value (DHW, ground bank, pool)
+    Result: garage gets cooled AND you get hot water/banking
+    The "waste" from cooling your garage IS your hot water
+```
+
+**In summer, the "waste heat" from air conditioning your garage IS your hot water.** You're not fighting the compute heat — you're mining it for DHW on its way out. The garage gets cool (you wanted that). The water gets hot (you wanted that). Both outputs are useful. The compressor does both jobs simultaneously.
+
+This is why a heat pump water heater in a garage is such an elegant fit: it cools the garage (free AC for the garage) while heating your water (free hot water). The compute waste heat makes both sides work better — more source heat means the heat pump has more to work with.
+
+### The Three Seasonal Modes
+
+| Season | Compute heat is... | Strategy | Net cost |
+|--------|-------------------|----------|----------|
+| **Winter** | An asset | Capture ALL of it (DHW + space + sand + greenhouse) | Save $100-200/mo |
+| **Shoulder** (spring/fall) | Neutral | DHW capture + vent excess | Save $30-50/mo |
+| **Summer** | A mild liability | DHW capture + vent/bank remainder + optional garage cooling | Save $20-40/mo (vs pure AC fight) |
+
+**Year-round**: compute waste heat is net-positive in every season if you have enough sinks. Winter it's obviously valuable. Summer it's still captured for DHW (which you need regardless) — you just vent what you can't use. The worst case (summer, all sinks full) is "open the damper" — zero cost, zero fight.
+
+### Why This Beats Standard AC
+
+Standard AC in a garage with servers:
+- AC fights compute heat + ambient heat + solar gain
+- You pay for electricity to compute (creates heat)
+- You pay AGAIN for electricity to remove that heat (AC)
+- Net: double-paying for every watt of compute
+
+Sovereign approach:
+- Compute creates heat (unavoidable, same cost)
+- Heat pump captures heat → DHW/banking (useful output)
+- Remaining heat vents passively (no AC needed in a garage)
+- Net: compute cost unchanged, but you GET hot water + thermal banking from it
+
+The garage isn't a living space — it doesn't need to be 72°F in summer. It can be 85-90°F with good ventilation. The computers don't care (they run fine up to 35-40°C ambient with proper case airflow). So you skip the AC entirely for the garage, vent naturally, and capture what you can on the way out.
+
+---
+
+## Economics
+
+### Current Baseline (Typical US Household)
+
+| Item | Annual Cost |
+|------|------------|
+| Water heating (gas) | $300-600 |
+| Water heating (electric resistance) | $400-800 |
+| Space heating contribution | $200-500 |
+| Sauna (electric, 3x/week) | $400-600 |
+
+### Post-Thermal-Sovereignty
+
+| Item | Annual Cost | Notes |
+|------|------------|-------|
+| Water heating | $0-50 | Heat pump from compute exhaust |
+| Garage space heating | $0 | Compute exhaust alone sufficient |
+| Sauna | $50-100 | Small resistance boost only |
+| Kiln preheat | Saves 20-30% per firing | Preheated intake air |
+
+**Net: $800-1500/year in thermal value from compute waste that was previously vented.**
+
+This is *in addition to* the compute value itself. The flywheel spins twice: once for compute output (science, products, sovereignty), once for thermal capture (DHW, wellness, craft).
+
+---
+
+## Hardware Path
+
+### Phase 1 — Garage Insulation + Passive Capture
+
+- Insulate garage walls + ceiling (R-19 walls, R-30 ceiling)
+- Rack towers with directed exhaust (rear-exhaust orientation)
+- Ducted exhaust to exterior damper (summer vent) / interior recirculation (winter heat)
+- Temperature monitoring (metalForge probe integration)
+- **Cost**: $500-1500 depending on insulation method
+- **Thermal capture**: space heating only (T1), passive
+
+### Phase 2 — Heat Pump + DHW
+
+- Air-to-water heat pump (source: ducted rack exhaust)
+- Insulated buffer tank (40-80 gallon, 60°C target)
+- Plumbed to existing hot water system (preheat or replace)
+- **Cost**: $2000-4000 (unit + plumbing + tank)
+- **Thermal capture**: T1 + T2 (space + hot water)
+- **Payback**: 3-5 years vs electric water heater
+
+### Phase 3 — Wellness + Craft Integration
+
+- Sauna (fed by buffer tank hydronic loop + small heater)
+- Kiln exhaust preheat (ducted from rack exhaust through kiln intake)
+- Concrete thermal mass in garage floor (passive storage)
+- **Cost**: Variable (sauna $1500-5000, kiln $500-2000)
+- **Thermal capture**: T1 + T2 + T3 + T4
+
+---
+
+## Integration with Ecosystem
+
+### metalForge
+
+Temperature probes throughout the thermal cascade: rack exhaust, heat pump inlet/outlet, buffer tank, ambient. metalForge `device_registry` tracks thermal nodes alongside network nodes.
+
+### cellMembrane
+
+Thermal state as a topology input. Compute scheduling could consider thermal value: "ironGate GPU training batch preferred in winter when thermal capture has highest value."
+
+### sunCloud (Future)
+
+If the flywheel scales to external compute (selling idle GPU time), thermal economics factor into pricing: winter compute is cheaper because heating value offsets electricity cost.
+
+### The Three-House Mesh
+
+Each house's garage becomes a thermal micro-plant:
+- Hub 1: sporeGate + eastGate rack → DHW + sauna
+- Hub 2: ironGate + future towers → kiln + craft studio
+- Hub 3 (flockGate): minimal compute, but same pattern applies
+
+---
+
+## Biological Grounding
+
+The cell doesn't vent metabolic heat — it uses it to maintain homeostasis, drive conformational changes, and power endothermic reactions. Similarly:
+
+| Biology | Thermal Sovereignty |
+|---------|-------------------|
+| Mitochondrial waste heat → cell homeostasis | Compute waste heat → garage heating |
+| Brown adipose tissue (thermogenesis) | Intentional heavy compute for heating |
+| Metabolic rate scales with temperature demand | Workload scheduling scales with thermal value |
+| Hibernation (reduce metabolic rate when warm) | Throttle compute when thermal sinks saturated |
+
+---
+
+## Energy Baseline — Current Consumption
+
+### Gate Power Draw (Measured/Estimated)
+
+| Gate | Idle (W) | Load (W) | Duty Cycle | Effective Avg (W) | Annual kWh | Annual Cost (@$0.12/kWh) |
+|------|----------|----------|------------|-------------------|------------|--------------------------|
+| sporeGate (Ryzen tower) | 45 | 125 | 60% idle | ~77 | 675 | $81 |
+| eastGate (10G workstation) | 65 | 200 | 50% idle | ~133 | 1,165 | $140 |
+| ironGate (RTX 5070) | 55 | 305 | 70% idle | ~130 | 1,139 | $137 |
+| northGate (RTX 5090) | 80 | 530 | 85% idle | ~148 | 1,296 | $156 |
+| golgi (VPS) | — | — | — | — | — | $24/mo ($288/yr) |
+| Flint H1 + H2 (routers) | 8 | 12 | always-on | ~10 | 88 | $11 |
+| CRS310 + Omada | 15 | 20 | always-on | ~17 | 149 | $18 |
+| **Total (local)** | | | | **~515** | **~4,512** | **~$543** |
+
+**Key insight**: ~515W steady-state local power = ~515W steady-state waste heat = **4,512 kWh/year of capturable thermal energy**.
+
+Under heavy load (all GPUs training): peaks at ~1,200W = **10,512 kWh/year** potential. More heat than most households use.
+
+### Current Thermal Waste (Unrecovered)
+
+All 4,512+ kWh currently vents into room air → HVAC fights it in summer, partially useful in winter but uncontrolled. Zero intentional capture.
+
+---
+
+## Sand Battery — Thermal Mass Storage
+
+### Why Sand
+
+Sand batteries store heat in insulated containers of sand/gravel at 200-600°C. They're:
+- **Cheap**: sand/gravel is nearly free ($20-50/ton)
+- **Dense**: sand stores ~830 J/(kg·°C), better than water above 100°C
+- **Durable**: no degradation, no cycle limits, no chemistry to manage
+- **Scalable**: size the container to your need (50kg hobby → 50 tons industrial)
+- **Safe**: no fire risk, no toxic materials, no pressure vessels
+
+### Compute → Sand Battery → Use
+
+```
+Compute Rack (45-60°C exhaust)
+    │
+    ▼
+Heat Pump (COP 4-6)
+    │
+    ├──→ Water Buffer Tank (60°C) ──→ Immediate DHW / sauna
+    │
+    └──→ Sand Battery (200-400°C) ──→ Long-term storage
+                                         │
+                                         ├──→ Winter space heating (hydronic)
+                                         ├──→ Kiln / furnace preheat
+                                         └──→ Overnight DHW (when compute is off)
+```
+
+The heat pump concentrates compute exhaust (45-60°C) up to sand storage temps (200-400°C). This is a **two-stage** system:
+1. **Direct use**: low-grade heat (DHW, space heating) served immediately from water buffer
+2. **Bank**: excess heat stored in sand for time-shifted use (overnight, cloudy days, heavy demand)
+
+### Sand Battery Sizing
+
+| Capacity | Sand Mass | Container Size | Stores | Serves |
+|----------|-----------|---------------|--------|--------|
+| Small (garage) | 500 kg | 55-gal drum insulated | ~25 kWh | 1-2 days DHW buffer |
+| Medium (house) | 2,000 kg | 4x4x4 ft insulated box | ~100 kWh | 1 week space heating |
+| Large (multi-house) | 8,000 kg | IBC tote cluster | ~400 kWh | Seasonal bridge |
+
+For Phase 1: a **500kg sand battery** (essentially an insulated steel drum full of sand with embedded heating elements from the heat pump) provides multi-day thermal buffer. Cost: $200-500 for container + insulation + embedded coils.
+
+---
+
+## Solar Integration — The Full Energy Cascade
+
+### The Vision
+
+```
+┌─────────────┐
+│  Solar PV    │ (roof, 4-10 kW array)
+│  Generates   │
+│  electricity │
+└──────┬──────┘
+       │
+       ├──→ Compute (gates) ──→ Information output
+       │         │
+       │         └──→ Waste heat ──→ Heat pump ──→ Sand battery / DHW
+       │
+       ├──→ Electrical battery (10-20 kWh) ──→ Night compute / grid backup
+       │
+       └──→ Grid export (net metering) ──→ Credits
+```
+
+**The full cascade**: sun → electricity → compute → information + heat → stored thermal + stored electrical → use
+
+Every stage produces value. Nothing is waste. The system is its own grid.
+
+### Solar Sizing (Per House)
+
+| Array Size | Annual kWh | Covers | Cost (installed) | Payback |
+|------------|-----------|--------|-----------------|---------|
+| 4 kW | 5,200 | Local compute + thermal | $8,000-12,000 | 8-12 yr |
+| 7 kW | 9,100 | Full house + compute | $14,000-20,000 | 7-10 yr |
+| 10 kW | 13,000 | Export surplus + scale | $20,000-28,000 | 7-9 yr |
+
+A **4 kW array** at Hub 1 covers the full ~4,500 kWh local compute load. The compute waste heat then offsets another ~$500-1000/yr in heating costs. Combined payback: **5-7 years** when thermal value is included.
+
+### Electrical Battery (LFP)
+
+| Capacity | Use Case | Cost | Notes |
+|----------|----------|------|-------|
+| 5 kWh | Night compute bridge | $2,000-3,000 | Keeps gates running overnight on solar |
+| 10 kWh | Grid independence | $4,000-6,000 | Full overnight + cloudy day buffer |
+| 20 kWh (Powerwall-class) | Near off-grid | $8,000-12,000 | Seasonal resilience |
+
+**Note**: electrical batteries complement but don't replace sand batteries. Electricity stores expensive ($/kWh). Thermal stores cheap. Use electricity for compute, store excess *as heat* when possible.
+
+---
+

@@ -1,0 +1,404 @@
+# GROUNDSPRING CHANGELOG ARCHIVE — page 2 of 2
+
+- 13 determinism tests: bitwise-identical rerun verification for all stochastic algorithms
+- 6 Hill kinetics unit tests
+- Python tests for Exp 012-014 in `test_experiments.py`
+- DOIs added to 10 benchmark JSONs (all 14 now have formal DOIs)
+- Tolerance justification comments on 17 library tests
+
+#### Fixed
+- CI: added 3 missing validation binaries (`validate-transport`, `validate-resampling-conv`, `validate-drift`)
+- Provenance: `validate_rawr` and `validate_rarefaction` now use standard `print_provenance_header`
+- Exp 013 lognormal convergence tolerance widened (1.2× → 1.5×) with justification
+- 3 pending `baseline_commit` fields stamped
+
+#### Changed
+- `almost_mathieu.rs`: Givens QR refactored from `Vec<Vec<f64>>` to flat row-major `Vec<f64>`
+- `transport.rs`: `tridiag_eigh` returns flat `Vec<f64>` instead of `Vec<Vec<f64>>`
+- `bistable.rs` and `multisignal.rs`: rewired from local `hill()` to `crate::kinetics::hill()`
+
+#### Metrics
+- 225 Rust tests (was 205), 177/177 validation checks, 98.94% llvm-cov
+- 0 clippy warnings (pedantic + nursery), 0 unsafe, 0 `Vec<Vec<f64>>`, 0 duplicate math
+- 14/14 CI validation binaries, 14/14 DOIs, 0 pending baseline commits
+
+### V16 ToadStool S66 Catch-up + Deep Debt Evolution (Feb 26, 2026)
+- **ToadStool S66 review**: ToadStool reached Session 66 (2,541 tests, 707 WGSL
+  shaders, sovereign compiler, DF64 multi-precision). V7 was last groundSpring
+  handoff absorbed — V13-V15 handoffs await consumption.
+- **New delegation #26**: `rawr_mean` → `barracuda::stats::rawr_mean` (absorbed
+  in ToadStool S66 from groundSpring V15 request). RAWR (Dirichlet-weighted
+  bootstrap) now delegates to barracuda CPU path with graceful fallback.
+  Total: **26 active delegations** (21 CPU + 5 GPU).
+- **Bug fix**: `covariance`, `pearson_r`, `spearman_r` now fall through to CPU
+  implementation on barracuda error instead of returning 0.0. Previously, if
+  barracuda returned an error, these functions silently returned 0.0.
+- **Deep debt: delegation pattern evolution**: Eliminated ALL 20
+  `#[allow(unreachable_code)]` annotations across 13 files. Infallible
+  barracuda calls now use `#[cfg]`/`#[cfg(not)]` mutual exclusion. Fallible
+  calls use `#[cfg] if let Ok` with natural fall-through to CPU.
+  Only 1 `#[allow]` remains: `clippy::many_single_char_names` in QL algorithm.
+- **Deep debt: idiomatic Rust**: `BistableParams` and `MultiSignalParams` now
+  derive `Copy` — eliminated all `.clone()` calls on small-field structs.
+  Gillespie `time_averaged_mean`/`time_averaged_variance` use `.windows(2)`
+  instead of manual index loops.
+- **Deep debt: named constants**: 7 magic numbers extracted as named constants
+  (`QL_MAX_ITERATIONS`, `QR_MAX_ITERATIONS`, `MSD_MIN_THRESHOLD`,
+  `REGRESSION_EPSILON`, `EXP_VARIATE_CAP`, `DERRIDA_GARDNER_CONSTANT`).
+- **Deep debt: docs accuracy**: transport.rs, drift.rs, gillespie.rs docs
+  corrected from claiming barracuda delegation to documenting future candidates.
+- **Deep debt: error messages**: Validation binary `unwrap()` calls replaced
+  with `unwrap_or_else(|| panic!("descriptive message"))`.
+- **Test fix**: `bootstrap_different_from_rawr` and `validate_rawr` updated
+  for barracuda parity.
+- **Three-mode revalidation**: 205/205 tests × 3 modes, 177/177 validation
+  checks × 3 modes, 0 clippy warnings × 3 modes.
+
+### V15 Experiment Buildout (Feb 26, 2026)
+- **3 new experiments built**: Exp 012 (Spin Chain Transport, 18/18 PASS),
+  Exp 013 (Resampling Convergence, 8/8 PASS), Exp 014 (Drift vs Selection,
+  7/7 PASS). Total: **15 experiments, 185 validation checks, 225 Rust tests**.
+- **New module `transport`**: Tridiagonal eigenvector solver (implicit QL),
+  wavepacket MSD computation, transport exponent extraction via log-log fit.
+- **New module `drift`**: Wright-Fisher fixation simulation, Kimura analytical
+  fixation probability, neutral diversity trajectory under genetic drift.
+- **`prng::binomial`**: Added binomial sampling to Xorshift64 for Wright-Fisher.
+- **Paper queue progress**: Papers #13 (Lee & Liu), #17 (Kachkovskiy), #20
+  (R. Anderson) moved from Queued to Active.
+- **Mathematical parity**: 14/14 PROVEN (Python ⇌ Rust).
+
+### V14 S65 Revalidation + Cross-Spring Documentation (Feb 26, 2026)
+- **New delegation #25**: `evenness` → `barracuda::stats::pielou_evenness`.
+  S≤1 semantic adapter (groundSpring returns 1.0, barracuda returns 0.0).
+  Total: **25 active delegations** (20 CPU + 5 GPU).
+- **`stats/correlation.rs` modernized**: Removed `#[cfg(not(feature))]` gates.
+  CPU code always compiled. Extracted `pearson_r_cpu`, `spearman_r_cpu`,
+  `covariance_cpu`, `rank` as private always-compiled functions.
+- **`anderson.rs` → `almost_mathieu.rs` split**: Almost-Mathieu model
+  extracted to own module (264 + 329 lines, was 594 combined).
+- **Python linting**: 14 ruff errors fixed (import sorting, `zip(strict=True)`,
+  unused variables). Python linting now zero-warning.
+- **Three-mode benchmark**: 14,893ms → 3,926ms (barracuda-gpu). Exp 009: 49.5×.
+- **Cross-spring evolution document**: `whitePaper/CROSS_SPRING_EVOLUTION.md`
+  tracing lineage of all 25 delegations through hotSpring, wetSpring, airSpring,
+  neuralSpring.
+- **New scripts**: `regenerate_benchmarks.sh` (drift guard), `three_mode_benchmark.sh`.
+- **V14 handoff**: Created. V13 archived.
+
+### Complete Rewiring + Cross-Spring Benchmark (V13 — Feb 26, 2026)
+- **4 new barracuda delegations**: `mean`, `percentile`, `level_spacing_ratio`,
+  `almost_mathieu_eigenvalues` (via `find_all_eigenvalues` Sturm tridiag solver).
+  Total: **24 active delegations** (was 20).
+- **Exp 009 performance breakthrough**: Sturm bisection tridiag solver from
+  barracuda (originated in hotSpring S26 spectral module) replaces dense QR.
+  Quasiperiodic validation: 11.7s → 0.23s (**50× speedup**).
+  Total three-mode benchmark: 14.5s → 3.3s (barracuda-gpu mode).
+- **QR eigenvalue code moved**: Dense Givens QR moved from validation binary
+  to library (`anderson::eigenvalues_qr_dense`), gated behind
+  `#[cfg(not(feature = "barracuda-gpu"))]`.
+- **V13 handoff**: Created with complete rewiring state. V12 archived.
+
+### ToadStool S64 Catch-Up + 20 Delegations (V12 — Feb 26, 2026)
+- **6 new barracuda delegations**: ToadStool Session 64 absorbed `stats::metrics`
+  (rmse, mbe, r_squared, index_of_agreement, hit_rate) and `stats::diversity`
+  (shannon) from airSpring/groundSpring. groundSpring immediately wired all 6.
+  Total: **20 active delegations** (was 14).
+- **3 pre-existing barracuda-mode bug fixes**:
+  - `OdeSystem` trait import for `BistableOde`/`MultiSignalOde` delegation
+  - `barracuda::spectral::hofstadter` module path (now private, re-exported)
+  - Dead-code gates for local helpers (`hill`, `hill_repress`, `*_local`)
+- **batched_multinomial absorbed**: ToadStool S64 absorbed `BatchedMultinomialGpu`
+  + `multinomial_sample_cpu`. groundSpring rewiring deferred (signature mismatch).
+- **V12 handoff**: Created with updated priorities. V11 archived.
+- **All docs updated**: 14→20 delegations across README, specs, whitePaper,
+  wateringHole, metalForge.
+
+### Full-Suite Parity + Benchmarks (V11 — Feb 26, 2026)
+- **Exp 009–011 buildout**: Almost-Mathieu quasiperiodic localization,
+  bistable phenotypic switching, multi-signal QS integration. 3 new Python
+  baselines, 3 new Rust modules (`bistable`, `multisignal`, `anderson` extended),
+  3 new validation binaries. 25 new validation checks, 24 new unit tests,
+  3 new barracuda delegations (`almost_mathieu_hamiltonian`,
+  `BistableOde::cpu_derivative`, `MultiSignalOde::cpu_derivative`).
+  Total: **144/144** across 11 binaries, **177** Rust tests, **14** delegations.
+- **Full-suite Python vs Rust benchmarks**: Expanded `bench_rust_vs_python.py`
+  from 3 to all 11 experiments. 10/11 compute-bound experiments: **23.4× faster**.
+  Exp 009 (custom QR vs LAPACK) intentionally slower — proves parity not speed.
+- **Mathematical parity certificate**: New `scripts/parity_report.py` runs all
+  22 validation paths (11 Python + 11 Rust) against shared benchmark JSONs.
+  **11/11 PARITY PROVEN**. Machine-readable `data/parity_report.json`.
+- **Benchmark scripts expanded**: `bench_barracuda_modes.sh` (8→11 binaries),
+  `run_all_baselines.sh` (8+8→11+11 Python+Rust entries).
+- **Documentation updated**: README, CONTROL_EXPERIMENT_STATUS, BARRACUDA_EVOLUTION,
+  whitePaper/STUDY all reflect 11 experiments, 23.4× speedup, 11/11 parity.
+- **V11 handoff**: Created with full-suite benchmarks, parity certificate,
+  updated absorption priorities, and three-tier validation roadmap.
+  V10 archived.
+
+### Definitive Handoff & Cross-Spring Evolution Doc (V10)
+- Created `wateringHole/CROSS_SPRING_SHADER_EVOLUTION.md` (following wetSpring pattern)
+  documenting how hotSpring, wetSpring, and neuralSpring evolved barracuda
+- V10 definitive handoff: 5 absorption priorities, complete delegation inventory,
+  PRNG roadmap, error handling standard, benchmark results, cross-spring learnings
+- Fixed CONTROL_EXPERIMENT_STATUS.md handoff table (was stale at V8, now V10)
+- Added barracuda overhead benchmark table to README.md
+- V9 archived
+
+### Complete Rewiring, Benchmarks & Cross-Spring Lineage (V9)
+- Full barracuda API audit: 11 delegations confirmed as the complete CPU-only set
+- Three-mode release benchmarks: **zero overhead** for compute-heavy binaries
+  - anderson: 671ms local → 640ms barracuda-gpu (−5%)
+  - signal-specificity: 795ms local → 787ms barracuda-gpu (−1%)
+  - Total: 2108ms local → 2076ms barracuda-gpu (~0%)
+- Cross-spring shader lineage documented:
+  - hotSpring → precision (df64_core, spectral/anderson, sum_reduce_f64)
+  - wetSpring → bio-stats (FusedMapReduce, Gillespie, log_f64 fix, ridge)
+  - neuralSpring → ML/dispatch (spectral_density, domain_ops, xoshiro)
+- V9 handoff posted with benchmarks, API audit, cross-spring map
+- V8 archived
+
+### ToadStool S62 Catch-Up Revalidation
+- Reviewed ToadStool S50–S62 + DF64 expansion (14,200+ tests, 650+ WGSL shaders)
+- Fixed 3 `needless_return` clippy warnings in `stats/correlation.rs`
+- Revalidated all three modes: 163/163 PASS × 3, 0 clippy × 3
+
+### Deep Debt Resolution & Sovereignty Evolution (Phase 2a++)
+- **Sovereignty fix**: `error_propagation_fao56.py` discovery rewritten from
+  hardcoded `"airSpring"` name to capability-based scan. New
+  `_discover_fao56_capability()` scans sibling primals for
+  `control/fao56/penman_monteith.py` without knowing which primal provides it.
+  Primary override: `FAO56_MODULE_PATH` env var.
+- **Sovereignty fix**: `tests/test_experiments.py` airSpring skip check
+  replaced with capability scan across all sibling directories.
+- **BarraCUDA error handling**: All 11 barracuda delegations now use `if let Ok`
+  pattern with graceful CPU fallback. Replaced `.expect()` panics and
+  `.unwrap_or(0.0)` silent suppressions. CPU fallback functions are always
+  compiled regardless of feature gate (no `#[cfg(not(feature))]` on fallbacks).
+- **Shared validation helpers**: New `groundspring-validate` library crate with
+  `f64_field`, `usize_field`, `u64_field`, `f64_range`, `print_provenance_header`.
+  9 unit tests. All 7 validation binaries import from shared lib (DRY).
+- **Validation refactoring**: Large `run()` functions split into focused validators
+  (`validate_gaussian`, `validate_correlated`, `validate_analytical`, etc.).
+  Parameter groups extracted into structs (`SourceTruth`, `AcceptanceCriteria`,
+  `Uncertainties`, `EnzymeNetwork`, `SimConfig`).
+- **Dead code removal**: `write_benchmark()` and `provenance_metadata()` removed
+  from `control/common.py` (defined but never called). Unused imports cleaned.
+- **Clippy zero warnings**: Fixed `suboptimal_flops` (→ `mul_add`),
+  `manual_range_contains` (→ `.contains()`), `items_after_test_module`,
+  `struct_field_names`, `doc_markdown`. All resolved with zero suppressions.
+- **Tolerance documentation**: All validation binaries now document tolerance
+  justification inline (mathematical basis, not just the number).
+- **PRNG alignment investigation**: Confirmed Xorshift64 → xoshiro128** requires
+  full rebaseline of all 5 stochastic experiments. BarraCUDA has no CPU-side
+  xoshiro128** with Box-Muller. Documented as planned Tier B evolution step.
+- **GPU adapter assessment**: Confirmed all 6 pending metrics (RMSE, MBE, R², IA,
+  hit rate, Shannon) require `WgpuDevice` async context — no CPU delegations
+  available. Deferred to ToadStool GPU infrastructure phase.
+- **Tests**: 163 Rust tests (131 unit + 9 validate-lib + 14 proptest +
+  8 integration + 1 doc), 34 Python tests, 119/119 validation checks.
+- **Coverage**: 99.11% workspace line coverage (cargo-llvm-cov).
+
+### Complete BarraCUDA Rewiring (Phase 2a complete)
+- **4 new CPU delegations**: `covariance`, `norm_cdf`, `norm_ppf`,
+  `chi2_statistic`, `analytical_localization_length` — total **11 active**
+- **New library functions**: `stats::covariance` (sample covariance),
+  `stats::norm_cdf` (Φ(x) via A&S 7.1.26 erf), `stats::norm_ppf`
+  (Φ⁻¹(p) via Acklam rational approximation), `stats::chi2_statistic`
+  (Σ(O−E)²/E goodness-of-fit), `anderson::analytical_localization_length`
+  (perturbative ξ(W,E) from hotSpring transport theory)
+- **All have local implementations** + barracuda feature-gated delegation
+- **Benchmarks**: 3-trial release-mode timing confirms <2% overhead for
+  compute-heavy binaries (signal-specificity, RAWR, anderson)
+- **Cross-spring evolution** documented in `specs/CROSS_SPRING_EVOLUTION.md`:
+  traces provenance of every barracuda primitive groundSpring uses back to
+  its origin spring (hotSpring precision, wetSpring bio, neuralSpring ML)
+- **154 Rust tests** (131 unit + 14 proptest + 8 integration + 1 doc) + 119/119 validation checks PASS across local,
+  barracuda, and barracuda-gpu modes
+- Added `scripts/bench_barracuda_modes.sh` for reproducible benchmarking
+
+### ToadStool Catch-Up Revalidation (Phase 2a++)
+- **ToadStool baseline**: Verified against S62 + post-S62 DF64 expansion (Feb 25, 2026)
+- **All 6 (later expanded to 11) barracuda delegations verified**: 119/119 PASS with `--features barracuda-gpu`
+  - `pearson_r`, `spearman_r`, `sample_std_dev` via `barracuda::stats`
+  - `bootstrap_mean` via `barracuda::stats::bootstrap_mean`
+  - `lyapunov_exponent`, `lyapunov_averaged` via `barracuda::spectral`
+- **New barracuda ops cataloged** (S59–S62): `anderson_3d_correlated`,
+  `anderson_sweep_averaged`, `find_w_c`, `ridge_regression`, `PeakDetectF64`,
+  `BandwidthTier` — available for future Kachkovskiy extension experiments
+- **Noted**: barracuda has `bootstrap_mean_f64.wgsl` GPU shader (65 lines,
+  xorshift32 PRNG, workgroup_size(256)) — GPU path for bootstrap exists
+- Updated `specs/BARRACUDA_EVOLUTION.md` with S59–S62+ new ops table
+- Updated V5 handoff with ToadStool catch-up section
+- Updated `CONTROL_EXPERIMENT_STATUS.md` with Run 5 revalidation log
+
+### Code Audit & Deep Debt Resolution (Phase 2a+)
+- **CRITICAL FIX**: `barracuda::spectral::anderson::lyapunov_*` → `barracuda::spectral::lyapunov_*`
+  (anderson submodule is private in barracuda; items re-exported at spectral level)
+- **Idiomatic Rust**: `partial_cmp().unwrap_or()` → `f64::total_cmp` in bootstrap sort
+- **DRY**: Extracted shared `percentile_ci()` helper in bootstrap module — both
+  `bootstrap_mean_local` and `rawr_mean` delegate to it (was duplicated sort + CI code)
+- **DRY**: `validate_rawr` `generate_normal` replaced with `Xorshift64::normal()` from library
+  (was duplicate Box-Muller implementation)
+- **Refactored**: validate_anderson, validate_fao56, validate_seismic — extracted helper
+  functions from long `main()`, removed all `#[allow(clippy::too_many_lines)]`
+- **Documentation**: Fixed phantom `bootstrap_mean_f64.wgsl` references in README and
+  whitePaper (shader never existed; bootstrap delegates to barracuda CPU)
+- **Documentation**: Added tolerance justification comments across validation binaries
+- **Documentation**: Anderson seed divergence documented (barracuda `base_seed + r * 1000`
+  vs local `base_seed + i` — Phase 2b alignment work)
+- **Documentation**: validate_weather module doc clarified as analytical-only validator
+- **Documentation**: `McResult` struct fields now documented in validate_fao56
+- **Provenance**: Added `provenance_metadata()` and `write_benchmark()` to `control/common.py`
+  for reproducible benchmark JSON generation with git commit + date
+- **RAWR citation**: `30.0` fallback in bootstrap.rs documented as `-ln(9.4e-14)` guard
+- `cargo fmt` clean (was failing in 6 files)
+- `cargo clippy --all-targets -W pedantic -W nursery` zero warnings
+- Workspace line coverage: 98.64% (cargo-llvm-cov)
+
+### Barracuda CPU Delegation & Performance Benchmarks (Phase 2a)
+- **Barracuda CPU delegation**: Wired 3 new functions to barracuda upstream:
+  - `bootstrap::bootstrap_mean` → `barracuda::stats::bootstrap_mean` (`#[cfg(feature = "barracuda")]`)
+  - `anderson::lyapunov_exponent` → `barracuda::spectral::lyapunov_exponent` (`#[cfg(feature = "barracuda-gpu")]`)
+  - `anderson::lyapunov_averaged` → `barracuda::spectral::lyapunov_averaged` (`#[cfg(feature = "barracuda-gpu")]`)
+- **New feature gate**: `barracuda-gpu` enables `barracuda/gpu` for spectral module access
+- **Performance benchmarks**: `scripts/bench_rust_vs_python.py` — times Python vs Rust
+  - Signal Specificity: **30.9×** faster
+  - RAWR Resampling: **7.3×** faster
+  - Anderson Localization: **29.8×** faster
+  - **Total: 24.0× faster** (52.0s Python → 2.17s Rust)
+- Updated `metalForge/ABSORPTION_MANIFEST.md` — 6 delegated (was 3)
+- Updated `specs/BARRACUDA_EVOLUTION.md` — performance section, new module mappings
+- Updated `CONTROL_EXPERIMENT_STATUS.md` — delegation and performance tables
+
+### Paper Queue Experiment Buildout (Phase 1c)
+- **Exp 006: Enzymatic Signal Specificity** — Gillespie SSA of c-di-GMP
+  birth-death process (Massie et al. 2012 PNAS). 12/12 Python, 12/12 Rust.
+  New `gillespie` module with `birth_death_ssa`, `steady_state_mean`,
+  time-averaged mean/variance.  5 unit tests.
+- **Exp 007: RAWR Resampling** — Standard bootstrap vs RAWR (Bayesian
+  bootstrap) on Gaussian, skewed, and correlated test cases (Wang et al. 2021
+  Bioinformatics/ISMB). 11/11 Python, 11/11 Rust.  New `bootstrap` module
+  with `bootstrap_mean`, `rawr_mean`.  6 unit tests.
+- **Exp 008: Anderson Localization** — Lyapunov exponents via transfer
+  matrix method for 1D Anderson tight-binding model (Anderson 1958,
+  Bourgain-Kachkovskiy 2018).  8/8 Python, 8/8 Rust.  New `anderson` module
+  with `anderson_potential`, `lyapunov_exponent`, `localization_length`,
+  `lyapunov_averaged`.  7 unit tests.
+- Three new Python baselines: `control/signal_specificity/`,
+  `control/rawr_resampling/`, `control/anderson_localization/`
+- Three new Rust validation binaries: `validate-signal-specificity`,
+  `validate-rawr`, `validate-anderson`
+- Three new benchmark JSONs with full provenance and analytical predictions
+- `tests/test_experiments.py` — 3 new integration tests (Exp 006-008)
+- `scripts/run_all_baselines.sh` — 6 new entries (3 Python + 3 Rust)
+- **Total**: 119/119 validation checks across 8 binaries, 154 Rust tests (131 unit + 14 proptest + 8 integration + 1 doc)
+
+### Added
+- `fao56` module — complete FAO-56 Penman-Monteith equation chain (Exp 003)
+- `prng` module — deterministic Xorshift64 with Box-Muller normal sampling
+- `stats::hit_rate` — precipitation occurrence agreement metric (Exp 002)
+- `validate-weather` binary — Exp 002 weather model-observation gap validation
+- `validate-fao56` binary — Exp 003 FAO-56 error propagation with Monte Carlo
+- `barracuda` feature gate in `Cargo.toml` with working Tier A infrastructure
+- `stats::pearson_r` — Pearson correlation coefficient, delegates to
+  `barracuda::stats::pearson_correlation` when barracuda feature is enabled
+- `stats::spearman_r` — Spearman rank correlation coefficient with tie handling,
+  delegates to `barracuda::stats::correlation::spearman_correlation` when
+  barracuda feature is enabled
+- `stats::sample_std_dev` — Bessel-corrected sample std dev; delegates to
+  `barracuda::stats::correlation::std_dev` when barracuda feature is enabled
+- Comprehensive edge-case tests for `stats`, `rarefaction`, `validate` modules
+- Determinism tests for `fao56`, `prng`, `rarefaction`
+- Bitwise determinism test for Box-Muller normal variate (`prng::normal_deterministic_bitwise`)
+- `serde_json` dependency for data-driven validation binaries
+- `metalForge/` — Write → Absorb → Lean artifacts following hotSpring pattern
+- `metalForge/ABSORPTION_MANIFEST.md` — module-by-module absorption inventory
+- `metalForge/shaders/mc_et0_propagate.wgsl` — Tier C Monte Carlo FAO-56 kernel
+- `metalForge/shaders/batched_multinomial.wgsl` — Tier C rarefaction kernel
+
+### metalForge Evolution (following hotSpring)
+- **`sample_std_dev` → barracuda CPU delegation**: `stats::sample_std_dev` now
+  delegates to `barracuda::stats::correlation::std_dev` when the `barracuda`
+  feature is enabled (joining `pearson_r` and `spearman_r` as leaned stats)
+- **`batched_multinomial.wgsl` → production**: Evolved from commented pseudocode
+  to 112-line production WGSL with xoshiro128** PRNG, binary search over
+  cumulative probabilities, per-replicate state management, and uniform struct
+  bindings matching barracuda conventions
+- **`mc_et0_propagate.wgsl` → production**: Evolved from partially commented
+  prototype to 149-line production WGSL with Box-Muller normal perturbation,
+  full FAO-56 equation chain (noted as superseded by `Op::Fao56Et0` — MC
+  wrapper remains valuable), and xoshiro PRNG matching barracuda
+- **ABSORPTION_MANIFEST.md**: Complete rewrite with post-S62 status — 11 CPU
+  leaned, 6 GPU pending adapter, 1 absorbed upstream, 2 WGSL production ready,
+  full WGSL inventory with line counts and binding tables, and handoff checklist
+- **metalForge/README.md**: Updated with current status table, WGSL conventions
+  matching hotSpring pattern, and barracuda lean progress
+
+### Deep Debt Evolution
+- **`ValidationHarness` → generic `Write`**: Harness now writes to any
+  `impl Write` destination via `new(name, writer)`.  `stdout(name)` provides
+  the common case.  Output capture tests verify labels and totals.
+- **Centralized cast helpers**: `cast::usize_f64`, `cast::u64_f64`,
+  `cast::f64_usize` document the safety argument once, replacing 40+
+  scattered `as f64` / `as usize` casts throughout `stats`, `rarefaction`,
+  `seismic`, and `prng` modules.
+- **Tightened workspace lints**: Removed blanket `cast_precision_loss`,
+  `cast_possible_truncation`, `cast_sign_loss` allows from `Cargo.toml`.
+  Cast lints are now targeted via `#[expect]` on individual statements in
+  validation binaries.
+- **`DailyWeatherInputs` → `Copy`**: Struct contains only `f64` fields;
+  deriving `Copy` eliminates 4 `.clone()` allocations in the MC hot loop
+  and sensitivity analysis (struct update now uses `..* base`).
+- **`#[allow]` → `#[expect]`**: All remaining cast annotations in
+  validation binaries evolved to `#[expect]` (warns if suppression
+  becomes unnecessary).
+
+### Changed
+- **Data-driven validation:** all 5 validation binaries now load expected values
+  from benchmark JSONs via `include_str!` + `serde_json` — single source of truth,
+  eliminating hardcoded duplication between code and JSON provenance files
+- `validate` module rewritten from global `AtomicU32` state to struct-based `ValidationHarness`
+- All validation binaries migrated to `ValidationHarness` API
+- `rarefaction::multinomial_sample` now uses shared `prng::Xorshift64` (identical output)
+- `seismic::grid_search_inversion` — hoisted Vec allocation out of hot loop
+- `missing_docs` lint promoted from `warn` to `deny`
+- Benchmark JSON provenance updated with real commit SHA
+- `specs/BARRACUDA_EVOLUTION.md` — major rewrite with Write→Absorb→Lean cycle, Tier A/B/C mapping
+- `specs/BARRACUDA_REQUIREMENTS.md` — updated with fao56/prng modules and metalForge status
+- `whitePaper/` — Phase 1 Rust results, methodology, and GPU evolution sections
+- Root README and CONTRIBUTING updated with metalForge, new modules, and validation totals
+- Modern idiomatic Rust: `f64::total_cmp` replaces `partial_cmp().unwrap_or(Equal)` (5 sites)
+- Modern idiomatic Rust: `f64::midpoint` used throughout fao56 and validation
+- Modern idiomatic Rust: `f64::from()` instead of lossy `as f64` casts in prng tests
+- Modern idiomatic Rust: `.hypot()` instead of manual `.powi(2).sqrt()` in decompose
+- Modern idiomatic Rust: `.mul_add()` for fused multiply-add where appropriate
+
+### Fixed
+- Clippy pedantic + nursery: zero errors, zero warnings
+- `validate_seismic` — replaced `unwrap()` with `unwrap_or(Ordering::Equal)` for NaN safety
+- Station code mismatch between `benchmark_seismic.json` ("WCI") and Rust binary
+- Benchmark JSON `baseline_commit` fields updated from placeholder "initial" to real SHA
+- `validate.rs` test no longer triggers `approx_constant` lint (used non-pi values)
+- Coverage claim clarified: 99.7% is library-only (validation binaries are separate executables)
+
+### Provenance
+- All 5 benchmark JSONs now include DOI/references, `data_origin` field,
+  `prng_algorithm` notation, and `real_data_accession` status for pending
+  real-data phases
+- `wateringHole/handoffs/GROUNDSPRING_TOADSTOOL_V3_FEB25_2026.md` — ToadStool
+  catch-up handoff documenting S51-S62 absorption wave: FAO-56 superseded,
+  Shannon entropy GPU-ready, population variance resolved, spearman_r wired,
+  5 bio ODEs + NMF available. V1/V2 archived.
+- `specs/BARRACUDA_EVOLUTION.md` — major update: Tier C FAO-56 marked
+  superseded, new barracuda ops table, Phase 2a updated to 2 CPU wired
+
+### Documentation
+- `whitePaper/baseCamp/` created — 5 per-faculty research briefings
+  (Bazavov, Waters, Liu, Kachkovskiy, R. Anderson) following wetSpring pattern
+- `specs/PAPER_REVIEW_QUEUE.md` — added open data provenance audit (all 24
+  papers use open data), three-tier control matrix (CPU/GPU/metalForge),
+  barracuda kernel requirements summary updated for ToadStool S62 status
+- `CONTROL_EXPERIMENT_STATUS.md` — three-tier control matrix,
+  barracuda integration status updated post-S62, handoff V3 reference
+- All docs synchronized to 154 Rust tests + 34 Python tests
+- Root README directory structure updated with baseCamp/ and paper queue details

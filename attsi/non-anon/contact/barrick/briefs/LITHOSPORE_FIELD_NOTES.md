@@ -1,1 +1,0 @@
-Same letter as [LITHOSPORE_FIELD_NOTES.md](../LITHOSPORE_FIELD_NOTES.md).
