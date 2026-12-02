@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Data sources for Thread 5: Evolutionary Biology / LTEE
+# Public data repository anchors for the LTEE reproduction stack.
+# Each source is a BLAKE3-anchorable starting point.
+
+[meta]
+thread = 5
+thread_name = "Evolutionary Biology / LTEE"
+expression = "expressions/LTEE_EVOLUTIONARY_DYNAMICS.md"
+last_updated = "2026-05-11"
+total_sources = 11
+
+# =============================================================================
+# Paper B1: Barrick et al. 2009 — Genome evolution in a long-term experiment
+# =============================================================================
+
+[[sources]]
+id = "ncbi_barrick_2009_genome"
+database = "NCBI Nucleotide"
+description = "E. coli B REL606 ancestor genome (Barrick et al. 2009)"
+accessions = ["CP000819.1"]
+url = "https://www.ncbi.nlm.nih.gov/nuccore/CP000819.1"
+format = "genbank"
+blake3 = ""
+retrieved = ""
+paper = "B1"
+
+[[sources]]
+id = "ncbi_barrick_2009_sra"
+database = "NCBI SRA"
+description = "LTEE 20,000-generation resequencing reads (Barrick et al. 2009)"
+accessions = ["SRP001064"]
+url = "https://www.ncbi.nlm.nih.gov/sra/SRP001064"
+format = "fastq"
+blake3 = ""
+retrieved = ""
+paper = "B1"
+
+[[sources]]
+id = "dryad_barrick_2009"
+database = "Dryad"
+description = "Supplementary mutation tables (Barrick et al. 2009)"
+accessions = ["doi:10.5061/dryad.2340"]
+url = "https://datadryad.org/stash/dataset/doi:10.5061/dryad.2340"
+format = "csv"
+blake3 = ""
+retrieved = ""
+paper = "B1"
+
+# =============================================================================
+# Paper B2: Wiser et al. 2013 — Fitness trajectories
+# =============================================================================
+
+[[sources]]
+id = "dryad_wiser_2013_fitness"
+database = "Dryad"
+description = "Fitness trajectory data (50,000 generations, 12 populations)"
+accessions = ["doi:10.5061/dryad.7qk44"]
+url = "https://datadryad.org/stash/dataset/doi:10.5061/dryad.7qk44"
+format = "csv"
+blake3 = ""
+retrieved = ""
+paper = "B2"
+
+[[sources]]
+id = "ncbi_wiser_2013_popdata"
+database = "NCBI BioProject"
+description = "LTEE population data (Wiser et al. 2013)"
+accessions = ["PRJNA188989"]
+url = "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA188989"
+format = "mixed"
+blake3 = ""
+retrieved = ""
+paper = "B2"
+
+# =============================================================================
+# Paper B3: Good et al. 2017 — Dynamics of clonal interference
+# =============================================================================
+
+[[sources]]
+id = "ncbi_good_2017_metagenomes"
+database = "NCBI SRA"
+description = "Metagenomic time series (Good et al. 2017, 12 pops × 500-gen intervals)"
+accessions = ["SRP073287"]
+url = "https://www.ncbi.nlm.nih.gov/sra/SRP073287"
+format = "fastq"
+blake3 = ""
+retrieved = ""
+paper = "B3"
+
+[[sources]]
+id = "dryad_good_2017"
+database = "Dryad"
+description = "Allele frequency trajectories and mutation annotations"
+accessions = ["doi:10.5061/dryad.0hc2m"]
+url = "https://datadryad.org/stash/dataset/doi:10.5061/dryad.0hc2m"
+format = "csv"
+blake3 = ""
+retrieved = ""
+paper = "B3"
+
+# =============================================================================
+# Paper B7: Tenaillon et al. 2016 — Tempo and mode of genome evolution
+# =============================================================================
+
+[[sources]]
+id = "ncbi_tenaillon_2016_genomes"
+database = "NCBI SRA"
+description = "264 clonal isolate genomes from LTEE (Tenaillon et al. 2016)"
+accessions = ["SRP064605", "PRJNA294072"]
+url = "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA294072"
+format = "fastq"
+blake3 = ""
+retrieved = ""
+paper = "B7"
+
+[[sources]]
+id = "ncbi_tenaillon_2016_vcf"
+database = "NCBI"
+description = "Variant call files for 264 genomes (Tenaillon et al. 2016)"
+accessions = ["PRJNA295606"]
+url = "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA295606"
+format = "vcf"
+blake3 = ""
+retrieved = ""
+paper = "B7"
+
+# =============================================================================
+# Ancestor genome (shared across all papers)
+# =============================================================================
+
+[[sources]]
+id = "ncbi_rel606_ancestor"
+database = "NCBI Nucleotide"
+description = "E. coli B REL606 complete genome — LTEE common ancestor"
+accessions = ["CP000819.1"]
+url = "https://www.ncbi.nlm.nih.gov/nuccore/CP000819.1"
+format = "fasta"
+blake3 = ""
+retrieved = ""
+paper = "common"
+
+[[sources]]
+id = "ncbi_k12_mg1655"
+database = "NCBI Nucleotide"
+description = "E. coli K-12 MG1655 reference genome (outgroup)"
+accessions = ["U00096.3"]
+url = "https://www.ncbi.nlm.nih.gov/nuccore/U00096.3"
+format = "genbank"
+blake3 = ""
+retrieved = ""
+paper = "common"

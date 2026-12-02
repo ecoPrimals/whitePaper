@@ -1,0 +1,191 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Validation targets for Thread 4: Environmental Genomics & Field Science
+# Expected quantitative results from environmental science reproductions.
+# Springs: wetSpring, airSpring.
+
+[meta]
+thread = 4
+thread_name = "Environmental Genomics & Field Science"
+expression = "expressions/ENVIRONMENTAL_GENOMICS.md"
+last_updated = "2026-05-12"
+total_targets = 12
+
+# =============================================================================
+# Anderson QS Framework (Papers 01, 05, 06)
+# =============================================================================
+
+[[targets]]
+id = "qs_critical_disorder"
+paper = "01"
+description = "QS critical disorder parameter W_c = 16.26 ± 0.95 quantified"
+expected_value = 16.26
+unit = "dimensionless"
+tolerance = 0.95
+source = "baseCamp Paper 01 — Anderson QS framework"
+spring = "wetSpring"
+blake3 = ""
+validated = true
+notes = "wetSpring Exp107-156: 3,100+ checks validated."
+
+[[targets]]
+id = "qs_3d_geometry"
+paper = "01"
+description = "3D geometry is necessary and sufficient for QS in diverse communities"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "baseCamp Paper 01"
+spring = "wetSpring"
+blake3 = ""
+validated = true
+notes = "198 experiments, full three-tier + cross-environment validation."
+
+[[targets]]
+id = "qs_np_solutions"
+paper = "01"
+description = "3 genuine NP solutions found in QS framework"
+expected_value = 3.0
+unit = "count"
+tolerance = 0.0
+source = "baseCamp Paper 01"
+spring = "wetSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Metagenomics (Papers 03, 04, 09)
+# =============================================================================
+
+[[targets]]
+id = "sovereign_16s_sensitivity"
+paper = "03"
+description = "Sovereign 16S pipeline ≥99% concordance with QIIME2 reference"
+expected_value = 0.99
+unit = "fraction"
+tolerance = 0.005
+source = "baseCamp Paper 03 — sovereign 16S pipeline"
+spring = "wetSpring"
+blake3 = ""
+validated = false
+notes = "Awaiting full concordance test against QIIME2 reference output."
+
+[[targets]]
+id = "otu_diversity_shannon"
+paper = "03"
+description = "Shannon diversity index within 5% of reference for PRJNA488170"
+expected_value = 1.0
+unit = "binary (within tolerance)"
+tolerance = 0.0
+source = "baseCamp Paper 03"
+spring = "wetSpring"
+blake3 = ""
+validated = true
+notes = "wetSpring ABG pipeline validates against PRJNA488170."
+
+[[targets]]
+id = "cross_env_qs_scan"
+paper = "05"
+description = "QS gene analysis across 170+ metagenomes yields 299K+ hits"
+expected_value = 299000.0
+unit = "count"
+tolerance = 10000.0
+source = "baseCamp Paper 05"
+spring = "wetSpring"
+blake3 = ""
+validated = true
+notes = "wetSpring Exp142-146."
+
+# =============================================================================
+# Field Science (Papers 06, 09)
+# =============================================================================
+
+[[targets]]
+id = "notill_anderson_coupling"
+paper = "06"
+description = "No-till soil microbiome shows Anderson localization under tillage stress"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "baseCamp Paper 06"
+spring = "airSpring"
+blake3 = ""
+validated = false
+notes = "Awaiting airSpring field validation data."
+
+[[targets]]
+id = "field_genomics_et0"
+paper = "09"
+description = "FAO-56 ET₀ calculation validated against reference stations"
+expected_value = 1.0
+unit = "binary (within 5%)"
+tolerance = 0.0
+source = "baseCamp Paper 09 — field genomics + environmental monitoring"
+spring = "airSpring"
+blake3 = ""
+validated = true
+notes = "airSpring 36/36 FAO-56 targets validated."
+
+# =============================================================================
+# Cross-species signaling (Paper 05)
+# =============================================================================
+
+[[targets]]
+id = "cross_species_qs_types"
+paper = "05"
+description = "AI-2 type QS detected across >80% of examined environmental samples"
+expected_value = 0.80
+unit = "fraction"
+tolerance = 0.05
+source = "baseCamp Paper 05"
+spring = "wetSpring"
+blake3 = ""
+validated = false
+notes = "Awaiting meta-analysis validation."
+
+# =============================================================================
+# Sentinel microbes (Paper 04)
+# =============================================================================
+
+[[targets]]
+id = "sentinel_detection_rate"
+paper = "04"
+description = "Sentinel microbe detection rate ≥90% for target contaminants"
+expected_value = 0.90
+unit = "fraction"
+tolerance = 0.05
+source = "baseCamp Paper 04"
+spring = "wetSpring"
+blake3 = ""
+validated = false
+notes = "Awaiting sentinel microbe deployment data."
+
+[[targets]]
+id = "digester_o2_modulation"
+paper = "16"
+description = "O₂-modulated W model correlation r=0.851 for anaerobic-aerobic transition"
+expected_value = 0.851
+unit = "correlation"
+tolerance = 0.05
+source = "baseCamp Paper 16 — wetSpring V110"
+spring = "wetSpring"
+blake3 = ""
+validated = true
+notes = "wetSpring Exp356: 18 checks. W_c refined with O₂ dimension."
+
+# =============================================================================
+# Soil-Immune Coupling (LTEE E3, Dolgikh 2025) — airSpring
+# =============================================================================
+
+[[targets]]
+id = "fls2_soil_immune_coupling"
+paper = "E3"
+description = "FLS2 soil-immune coupling: Kd shift 28→15 nM, Q10 temp factor, moisture threshold validated"
+expected_value = 1.0
+unit = "binary (all 29 checks pass)"
+tolerance = 0.0
+source = "Dolgikh et al. 2025 — LTEE E3 FLS2 plant immunity sentinel"
+spring = "airSpring"
+blake3 = ""
+validated = true
+notes = "airSpring validate_ltee_fls2: Python 12/12 + Rust 29/29 PASS. Langmuir/Hill/two-site binding, glycosylation Kd shift, soil-immune coupling model."

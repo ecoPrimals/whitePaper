@@ -1,0 +1,514 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Validation targets for Thread 6: Agricultural Science
+# Expected numerical and qualitative results airSpring must reproduce.
+
+[meta]
+thread = 6
+thread_name = "Agricultural Science"
+expression = "expressions/MEASUREMENT_SCIENCE.md"
+last_updated = "2026-05-11"
+total_targets = 36
+
+# =============================================================================
+# Allen et al. 1998 — FAO-56 Penman-Monteith
+# =============================================================================
+
+[[targets]]
+id = "fao56_ex17_bangkok_et0"
+paper = "FAO56_PM"
+description = "Reference ET₀ for FAO-56 Example 17 (Bangkok)"
+expected_value = 5.72
+unit = "mm_per_day"
+tolerance = 0.15
+source = "Allen et al. 1998 FAO-56 Example 17"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "fao56_ex18_uccle_et0"
+paper = "FAO56_PM"
+description = "Reference ET₀ for FAO-56 Example 18 (Uccle)"
+expected_value = 3.88
+unit = "mm_per_day"
+tolerance = 0.10
+source = "Allen et al. 1998 FAO-56 Example 18"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "fao56_ex20_lyon_et0"
+paper = "FAO56_PM"
+description = "Reference ET₀ for FAO-56 Example 20 (Lyon)"
+expected_value = 4.56
+unit = "mm_per_day"
+tolerance = 0.15
+source = "Allen et al. 1998 FAO-56 Example 20"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "fao56_svp_table"
+paper = "FAO56_PM"
+description = "Saturated vapor pressure table entries match FAO-56 Table 2.3 within tolerance"
+expected_value = 11.0
+unit = "table_entries_within_tol"
+tolerance = 0.0
+source = "Allen et al. 1998 FAO-56 Table 2.3"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Priestley-Taylor (1972)
+# =============================================================================
+
+[[targets]]
+id = "pt_summer_sea_level"
+paper = "PT1972"
+description = "Priestley-Taylor ET₀ reference case — summer sea level"
+expected_value = 5.682422
+unit = "mm_per_day"
+tolerance = 0.001
+source = "Priestley & Taylor 1972"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "pt_pm_ratio_uccle"
+paper = "PT1972"
+description = "Priestley-Taylor ET₀ versus Penman-Monteith ratio at Uccle conditions"
+expected_value = 1.0
+unit = "qualitative_match"
+tolerance = 0.0
+source = "Priestley & Taylor 1972; FAO-56 cross-check"
+spring = "airSpring"
+blake3 = ""
+validated = true
+notes = "Qualitative target: PT/PM ratio in [0.85, 1.25]."
+
+[[targets]]
+id = "pt_climate_gradient_monotonic"
+paper = "PT1972"
+description = "Priestley-Taylor versus PM along humid-to-arid climate gradient"
+expected_value = 1.0
+unit = "qualitative_match"
+tolerance = 0.0
+source = "Priestley & Taylor 1972"
+spring = "airSpring"
+blake3 = ""
+validated = true
+notes = "Qualitative target: PT/PM decreases from humid to arid."
+
+# =============================================================================
+# Thornthwaite (1948)
+# =============================================================================
+
+[[targets]]
+id = "thornthwaite_east_lansing_annual"
+paper = "TH1948"
+description = "Thornthwaite annual PET — East Lansing representative"
+expected_value = 687.81
+unit = "mm"
+tolerance = 0.5
+source = "Thornthwaite 1948"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "thornthwaite_wooster_annual"
+paper = "TH1948"
+description = "Thornthwaite annual PET — Wooster representative"
+expected_value = 719.66
+unit = "mm"
+tolerance = 0.5
+source = "Thornthwaite 1948"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Hargreaves-Samani (1985)
+# =============================================================================
+
+[[targets]]
+id = "hargreaves_analytical"
+paper = "HS1985"
+description = "Hargreaves-Samani analytical reference ET₀ case"
+expected_value = 4.6694
+unit = "mm_per_day"
+tolerance = 0.01
+source = "Hargreaves & Samani 1985"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "hargreaves_ra_lat42_doy172"
+paper = "HS1985"
+description = "Extraterrestrial radiation driver at latitude 42°, DOY 172 — mm/day equivalent"
+expected_value = 17.106
+unit = "mm_per_day_equivalent"
+tolerance = 0.01
+source = "Hargreaves & Samani 1985"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Makkink (1957)
+# =============================================================================
+
+[[targets]]
+id = "makkink_analytical"
+paper = "MK1957"
+description = "Makkink analytical reference ET₀ case"
+expected_value = 2.438
+unit = "mm_per_day"
+tolerance = 0.01
+source = "Makkink 1957"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Turc (1961)
+# =============================================================================
+
+[[targets]]
+id = "turc_humid_rh70"
+paper = "TC1961"
+description = "Turc ET₀ humid climate (RH ~70%)"
+expected_value = 3.033
+unit = "mm_per_day"
+tolerance = 0.01
+source = "Turc 1961"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "turc_arid_rh40"
+paper = "TC1961"
+description = "Turc ET₀ arid climate (RH ~40%)"
+expected_value = 6.410
+unit = "mm_per_day"
+tolerance = 0.01
+source = "Turc 1961"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Hamon (1961)
+# =============================================================================
+
+[[targets]]
+id = "hamon_20c_14h"
+paper = "HM1961"
+description = "Hamon ET₀ at 20°C, 14 h photoperiod"
+expected_value = 3.993
+unit = "mm_per_day"
+tolerance = 0.01
+source = "Hamon 1961"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "hamon_35c_15h"
+paper = "HM1961"
+description = "Hamon ET₀ at 35°C, 15 h photoperiod"
+expected_value = 9.787
+unit = "mm_per_day"
+tolerance = 0.01
+source = "Hamon 1961"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Blaney-Criddle (1950)
+# =============================================================================
+
+[[targets]]
+id = "blaney_criddle_equator_25c"
+paper = "BC1950"
+description = "Blaney-Criddle crop ET at equator, 25°C seasonal mean temperature"
+expected_value = 5.38
+unit = "mm_per_day"
+tolerance = 0.02
+source = "Blaney & Criddle 1950"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "blaney_criddle_lat40_summer"
+paper = "BC1950"
+description = "Blaney-Criddle crop ET at latitude 40°, summer temperatures"
+expected_value = 7.30
+unit = "mm_per_day"
+tolerance = 0.02
+source = "Blaney & Criddle 1950"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Allen et al. 1998 — FAO-56 dual Kc (Chapter 7)
+# =============================================================================
+
+[[targets]]
+id = "dual_kc_corn_kcb_mid"
+paper = "FAO56_Kc"
+description = "Basal crop coefficient Kcb mid-season — corn grain"
+expected_value = 1.15
+unit = "dimensionless"
+tolerance = 0.000001
+source = "FAO-56 Table 17"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "dual_kc_soybean_kcb_mid"
+paper = "FAO56_Kc"
+description = "Basal crop coefficient Kcb mid-season — soybean"
+expected_value = 1.10
+unit = "dimensionless"
+tolerance = 0.000001
+source = "Allen et al. 1998 FAO-56 Chapter 7, Table 17"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "dual_kc_full_cover_etc"
+paper = "FAO56_Kc"
+description = "Crop ETc at full canopy cover under reference conditions"
+expected_value = 5.75
+unit = "mm_per_day"
+tolerance = 0.000001
+source = "Allen et al. 1998 FAO-56 Chapter 7"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Stewart yield response (1977)
+# =============================================================================
+
+[[targets]]
+id = "stewart_corn_ky"
+paper = "SW1977"
+description = "Yield response factor Ky — corn grain"
+expected_value = 1.25
+unit = "dimensionless"
+tolerance = 0.01
+source = "FAO-56 Table 24"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "stewart_mild_stress_yield"
+paper = "SW1977"
+description = "Relative yield under mild water stress (Stewart response)"
+expected_value = 0.875
+unit = "ratio"
+tolerance = 0.001
+source = "Stewart et al. 1977; FAO-56 yield response"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Michigan Crop Water Atlas
+# =============================================================================
+
+[[targets]]
+id = "atlas_annual_et0_representative"
+paper = "MI_ATLAS"
+description = "Representative annual reference ET from atlas pipeline"
+expected_value = 702.0
+unit = "mm"
+tolerance = 5.0
+source = "Open-Meteo ERA5 reanalysis"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "atlas_corn_yield_ratio"
+paper = "MI_ATLAS"
+description = "Atlas corn yield ratio (modeled or stress-adjusted benchmark)"
+expected_value = 0.9949
+unit = "ratio"
+tolerance = 0.01
+source = "Michigan Crop Water Atlas"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Saxton & Rawls pedotransfer (2006)
+# =============================================================================
+
+[[targets]]
+id = "pedotransfer_loam_theta_wp"
+paper = "SR2006"
+description = "Volumetric water content at wilting point — loam texture"
+expected_value = 0.137024
+unit = "m3_per_m3"
+tolerance = 0.0001
+source = "Saxton & Rawls 2006"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "pedotransfer_loam_theta_fc"
+paper = "SR2006"
+description = "Volumetric water content at field capacity — loam texture"
+expected_value = 0.27961
+unit = "m3_per_m3"
+tolerance = 0.0001
+source = "Saxton & Rawls 2006"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "pedotransfer_loam_theta_s"
+paper = "SR2006"
+description = "Saturated volumetric water content — loam texture"
+expected_value = 0.459478
+unit = "m3_per_m3"
+tolerance = 0.0001
+source = "Saxton & Rawls 2006"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "pedotransfer_loam_ksat"
+paper = "SR2006"
+description = "Saturated hydraulic conductivity — loam texture"
+expected_value = 15.475656
+unit = "mm_per_hr"
+tolerance = 0.5
+source = "Saxton & Rawls 2006"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Richards equation — van Genuchten–Mualem (1980)
+# =============================================================================
+
+[[targets]]
+id = "richards_sand_theta_10cm"
+paper = "VG1980"
+description = "Volumetric water content at 10 cm depth — sand column"
+expected_value = 0.2143
+unit = "m3_per_m3"
+tolerance = 0.001
+source = "van Genuchten 1980; Richards unsaturated flow"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "richards_sand_theta_100cm"
+paper = "VG1980"
+description = "Volumetric water content at 100 cm depth — sand column"
+expected_value = 0.0493
+unit = "m3_per_m3"
+tolerance = 0.001
+source = "van Genuchten 1980; Richards unsaturated flow"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Biochar adsorption — Kumari et al. (2025)
+# =============================================================================
+
+[[targets]]
+id = "biochar_langmuir_r2"
+paper = "KM2025"
+description = "Langmuir isotherm fit quality for biochar adsorption benchmark"
+expected_value = 0.95
+unit = "minimum_r_squared"
+tolerance = 0.0
+source = "Kumari et al. 2025"
+spring = "airSpring"
+blake3 = ""
+validated = true
+notes = "Qualitative target: R² >= 0.95."
+
+# =============================================================================
+# SCS curve number (USDA 1972)
+# =============================================================================
+
+[[targets]]
+id = "scs_cn75_50mm_runoff"
+paper = "SCS1972"
+description = "Direct runoff for CN=75, 50 mm storm"
+expected_value = 9.27
+unit = "mm"
+tolerance = 0.1
+source = "USDA SCS 1972; NRCS curve number method"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+[[targets]]
+id = "scs_cn98_50mm_runoff"
+paper = "SCS1972"
+description = "Direct runoff for CN=98, 50 mm storm"
+expected_value = 44.28
+unit = "mm"
+tolerance = 0.1
+source = "USDA SCS 1972; NRCS curve number method"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# Green-Ampt (1911)
+# =============================================================================
+
+[[targets]]
+id = "green_ampt_sandy_loam_1hr"
+paper = "GA1911"
+description = "Cumulative infiltration after 1 h — sandy loam Green-Ampt column"
+expected_value = 3.51
+unit = "cm"
+tolerance = 0.15
+source = "Green & Ampt 1911"
+spring = "airSpring"
+blake3 = ""
+validated = true
+
+# =============================================================================
+# SPI drought index — McKee et al. (1993)
+# =============================================================================
+
+[[targets]]
+id = "spi_gamma_alpha"
+paper = "SPI1993"
+description = "Gamma distribution shape parameter (α) for SPI precipitation fit"
+expected_value = 4.27321994
+unit = "dimensionless"
+tolerance = 0.01
+source = "McKee et al. 1993"
+spring = "airSpring"
+blake3 = ""
+validated = true

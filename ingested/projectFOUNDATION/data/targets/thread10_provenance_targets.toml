@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Validation targets for Thread 10: Provenance / Economics
+# Expected results from provenance trio end-to-end validation.
+# Springs: ludoSpring, primalSpring.
+
+[meta]
+thread = 10
+thread_name = "Provenance / Economics"
+expression = ""
+last_updated = "2026-05-27"
+total_targets = 9
+
+# =============================================================================
+# rhizoCrypt DAG (Paper 20)
+# =============================================================================
+
+[[targets]]
+id = "dag_session_integrity"
+paper = "20"
+description = "rhizoCrypt DAG session produces valid Merkle root from 26 events"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "projectNUCLEUS ABG pipeline validation"
+spring = "primalSpring"
+blake3 = ""
+validated = true
+notes = "Validated with real primals on active gate."
+
+[[targets]]
+id = "dag_dehydration"
+paper = "20"
+description = "DAG dehydration returns consistent Merkle root across runs"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "projectNUCLEUS RootPulse workflow"
+spring = "primalSpring"
+blake3 = ""
+validated = true
+notes = "RootPulse dehydration PASS."
+
+# =============================================================================
+# loamSpine permanent ledger (Paper 21)
+# =============================================================================
+
+[[targets]]
+id = "ledger_session_commit"
+paper = "21"
+description = "loamSpine SessionCommit with Merkle root succeeds"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "projectNUCLEUS ABG pipeline"
+spring = "primalSpring"
+blake3 = ""
+validated = false
+notes = "RootPulse Phase 5 FAIL — method name mismatch. 80% executable."
+
+[[targets]]
+id = "ledger_immutability"
+paper = "21"
+description = "Committed sessions cannot be modified or deleted"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "projectNUCLEUS validation"
+spring = "primalSpring"
+blake3 = ""
+validated = false
+notes = "Awaiting full RootPulse workflow completion."
+
+# =============================================================================
+# sweetGrass attribution braid (Paper 22)
+# =============================================================================
+
+[[targets]]
+id = "braid_ed25519_creation"
+paper = "22"
+description = "sweetGrass creates valid Ed25519 attribution braid"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "projectNUCLEUS RootPulse workflow"
+spring = "primalSpring"
+blake3 = ""
+validated = true
+notes = "W3C PROV witness creation PASS."
+
+[[targets]]
+id = "braid_w3c_compliance"
+paper = "22"
+description = "Braid output conforms to W3C PROV-DM schema"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "projectNUCLEUS validation"
+spring = "primalSpring"
+blake3 = ""
+validated = false
+notes = "Schema validation not yet automated."
+
+# =============================================================================
+# End-to-end provenance trio (composition pattern)
+# =============================================================================
+
+[[targets]]
+id = "provenance_trio_e2e"
+paper = "20"
+description = "Full BLAKE3 → rhizoCrypt → loamSpine → sweetGrass chain produces verifiable output"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "projectNUCLEUS ABG pipeline"
+spring = "primalSpring"
+blake3 = ""
+validated = true
+notes = "First live validation of the provenance chain."
+
+[[targets]]
+id = "nucleus_spore_ingest_e2e"
+paper = "20"
+description = "biomeOS nucleus ingest round-trip: pseudoSpore → NestGate → trio → receipt"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "NUCLEUS spore gateway validation (NC-1)"
+spring = "primalSpring"
+blake3 = ""
+validated = false
+notes = "Blocked on NC-1: biomeOS v3.77 scaffolded, live Nest Atomic deployment needed."
+
+[[targets]]
+id = "game_session_provenance"
+paper = "20"
+description = "ludoSpring game session tracked through DAG+certificate+braid"
+expected_value = 1.0
+unit = "binary (1=true)"
+tolerance = 0.0
+source = "ludoSpring composition validation"
+spring = "ludoSpring"
+blake3 = ""
+validated = true
+notes = "ludoSpring proved the domain-agnostic pattern."
