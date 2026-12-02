@@ -23,7 +23,7 @@ into the neighborhood mesh supernode described in COMMUNITY_MESH_PROFILE.
 From TOPOLOGY_MAP.toml (Wave 133):
 
 ```
-House 1 (House 1 (Brain Side))        House 2 (House 2 (South Pole))
+House 1 (Brain Side)        House 2 (South Pole)
 ATT Fiber → BGW320              ┌─────────────────────┐
     │                           │ Omada SX3008F (10G) │
     ▼                           │   ├── ironGate       │
