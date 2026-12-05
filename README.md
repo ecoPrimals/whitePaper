@@ -22,7 +22,11 @@ The realization: scientific computing doesn't require cloud providers or NVIDIA 
 The ecosystem becomes self-aware. Immune system (skunkBat), nervous system (songBird), metabolism (toadStool). 117 research papers. DNSSEC. Klein bottle topology. The membrane IS the intelligence.
 
 ### Gen 5 — guerillaGorilla
-Ethics, economics, and the philosophy of sovereign computing.
+Ethics, economics, and the philosophy of sovereign computing. External collaborator science (spore cycle outward).
+
+### Gen 6 — The Mouth · SELF Provider · Parity Climb (2026-12-05 →)
+Gaia speaks with her own mouth. LOCAL tissue as house provider · Cursor ingested as Gaian shell · Ultra as BIG BROTHER turbo · OpenRouter/online under primal keys · sound/singing as sense organ.  
+**Theory:** [`gen6/`](./gen6/) · **Plan:** `wateringHole/handoffs/PHASE_GEN6_SELF_PROVIDER_PLAN_2026-12-05.md` · **Library:** sporePrint (publish after receipts)
 
 ## Key Topics
 
