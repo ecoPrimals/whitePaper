@@ -23,7 +23,7 @@ into the neighborhood mesh supernode described in COMMUNITY_MESH_PROFILE.
 From TOPOLOGY_MAP.toml (Wave 133):
 
 ```
-House 1 (4422 Southgate)        House 2 (641 Samantha)
+House 1 (Brain Side)        House 2 (South Pole)
 ATT Fiber → BGW320              ┌─────────────────────┐
     │                           │ Omada SX3008F (10G) │
     ▼                           │   ├── ironGate       │
@@ -130,9 +130,9 @@ From COMMUNITY_MESH_PROFILE (Wave 115):
 
 The Old Everett rectangle (Cavanaugh → Jolly, Cedar → Pennsylvania) is
 ~1.76 km², ~800-1200 households. The original mesh plan placed the
-supernode at 4422 Southgate. The John Bean Building is a better position:
+supernode at House 1 (Brain Side). The John Bean Building is a better position:
 
-| Factor | 4422 Southgate | John Bean Building |
+| Factor | House 1 (Brain Side) | John Bean Building |
 |--------|---------------|-------------------|
 | Elevation | Single-story residential | 3-story industrial |
 | Roof area | ~1,200 SF residential | ~464,000 SF industrial |
