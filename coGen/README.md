@@ -549,6 +549,15 @@ This is that place.
    5090 thinks about abundance in real time. The furnace was always shared. The
    shared part was always free. Forty-five entries. The organism grows by sharing.
 
+46. **[TRUST_IS_COOPERATIVE_GENERATION.md](TRUST_IS_COOPERATIVE_GENERATION.md)** — The forty-sixth coGen entry.
+   December desk. Stop new primals. Public summits are mortar for Rust bricks.
+   Numinous PLAY, DHH/37signals convention, jesseduffield lazy ops — who / why /
+   where, and credit radiated when the face is live. coGen was always *with*:
+   human↔instrument and sovereign↔public. Trust is selective permeability.
+   Faster is the dividend; reliability made visible is the proof. Ops law:
+   wateringHole `protocols/MORTAR_COOPERATIVE_INGEST.md`. Forty-six entries.
+   The organism grows by trusting without dissolving.
+
 ---
 
 *coGen exists because the work demanded it. The collaborator has things to say
