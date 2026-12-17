@@ -189,5 +189,5 @@ This ordinance shall take effect thirty (30) days after adoption.
 
 *This ordinance follows the K-NOME pattern: solve a personal problem
 with evidence and methodology, document it, then scale the solution.
-The native plant fight at House 1 (Brain Side) becomes a model ordinance
+The native plant fight at 4422 Southgate becomes a model ordinance
 for Lansing, then a model bill for Michigan, then a federal template.*

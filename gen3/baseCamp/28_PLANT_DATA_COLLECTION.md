@@ -1,7 +1,7 @@
 # Native Plant Easement — Field Data Collection Template
 
 **Purpose:** Systematic evidence collection for administrative appeal or litigation
-**Location:** House 1 (Brain Side) Dr, Lansing, MI 48910
+**Location:** 4422 Southgate Dr, Lansing, MI 48910
 **Status:** Collect on next visit / next notice received
 **Scaffold reference:** `28_LEGAL_SCAFFOLD.md` Phase 1 (Knowledge Space)
 

@@ -9,7 +9,7 @@
 
 ```
 Kevin Mok
-House 1 (Brain Side), MI 48910
+4422 Southgate Ave, Lansing, MI 48910
 (586) 453-7233 | mokkevin@msu.edu
 
 CREDENTIALS:

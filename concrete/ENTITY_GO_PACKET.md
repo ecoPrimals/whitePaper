@@ -15,7 +15,7 @@
 4. Business name: **ecoPrimals** (or "Kevin Mok" — you can add DBA later)
 5. Business type: **Computational science consulting / Scientific software development**
 6. NAICS code: **541715** (Research and Development in the Physical, Engineering, and Life Sciences)
-7. Address: House 1 (Brain Side) Dr, Lansing, MI 48910
+7. Address: 4422 Southgate Dr, Lansing, MI 48910
 8. Start date: **January 1, 2026** (ecoPrimals work has been ongoing all year)
 9. Fiscal year: **Calendar year (January)**
 10. Print/save the confirmation with your EIN immediately

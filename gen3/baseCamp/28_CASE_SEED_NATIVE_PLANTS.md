@@ -2,7 +2,7 @@
 
 **Status:** Pre-litigation intelligence gathering
 **Date:** August 25, 2026
-**Location:** Lansing, MI (House 1 (Brain Side) Dr)
+**Location:** Lansing, MI (4422 Southgate Dr)
 **Constraint environment:** Municipal code enforcement + Michigan property law
 **Scaffold reference:** `28_LEGAL_SCAFFOLD.md`
 

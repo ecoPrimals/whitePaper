@@ -89,7 +89,7 @@ songBird federation               songBird federation (extended)
 
 | House Scale | Building Scale | Scale Factor |
 |-------------|---------------|-------------|
-| House 1 (Brain Side) = planned mesh supernode | John Bean roof = actual mesh supernode | Better elevation, bigger roof, more antennas |
+| 4422 Southgate = planned mesh supernode | John Bean roof = actual mesh supernode | Better elevation, bigger roof, more antennas |
 | Old Everett rectangle target | Same rectangle, better coverage from 3-story industrial | Same community, better physics |
 | Residential roof = limited antenna space | Industrial roof = unlimited antenna mounting | Qualitative improvement |
 | 1 Eero WiFi bridge (house2) | Mesh AP array (building-wide + humanitarian) | Scale from bridge to multi-AP |

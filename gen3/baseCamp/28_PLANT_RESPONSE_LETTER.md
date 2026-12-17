@@ -1,7 +1,7 @@
 # Response to Code Enforcement — Native Plant Easement
 
 **TO:** [Code Enforcement Officer Name / City of Lansing Code Enforcement]
-**FROM:** Kevin Mok, House 1 (Brain Side) Dr, Lansing, MI 48910
+**FROM:** Kevin Mok, 4422 Southgate Dr, Lansing, MI 48910
 **DATE:** [Date]
 **RE:** Notice of Violation — [Ordinance #] — Vegetation Height on [Easement Type]
 **SENT VIA:** Certified Mail, Return Receipt Requested
@@ -12,7 +12,7 @@ Dear [Officer Name / To Whom It May Concern]:
 
 I am writing in response to the notice of violation dated [date],
 citing [Ordinance #, Section] regarding vegetation height on the
-[utility/right-of-way] easement at House 1 (Brain Side) Dr, Lansing, MI 48910.
+[utility/right-of-way] easement at 4422 Southgate Dr, Lansing, MI 48910.
 
 I respectfully dispute this citation for the following reasons.
 
@@ -120,7 +120,7 @@ hearing or litigation.
 Sincerely,
 
 Kevin Mok
-House 1 (Brain Side) Dr
+4422 Southgate Dr
 Lansing, MI 48910
 
 **Enclosures:**

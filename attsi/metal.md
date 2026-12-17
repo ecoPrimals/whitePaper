@@ -1,23 +1,6 @@
 
 ecoPrimals Node inventory. ~$15k in cost. westGate was a tower I built while in the service. southGate was my recent gaming tower but was upgraded for the mesh. northGate was all new parts, everything else was Facebook Marketplace finds and Newegg sales.
 
-## Architecture — Inner vs Ecosystem
-
-**northGate = Kevin's inner.** The CNS. The brain. Personal machine. Gaming. Dev. Cursor.
-No agents run here uninvited. This is the human space.
-
-**Everything else = the gAIa ecosystem.** The LAN is the biome where agents, models,
-and services run. ~15% load across a few gates to start. Weekend experiment.
-
-| Zone | Gates | Role |
-|------|-------|------|
-| **Inner (human)** | northGate | Kevin's machine. Cursor. Gaming. Dev. The brain. |
-| **Ecosystem (gAIa)** | southGate, eastGate, strandGate, biomeGate | Agent compute, MCP, inference, sorting |
-| **Cold storage** | westGate | 76TB ZFS archive. The long-term memory. |
-| **Mobile** | swiftGate | Travels with Kevin. Roaming anchor. |
-| **Flock** | flockGate | Brother's node. Remote trust anchor. |
-| **Staging** | kinGate, blueGate | Expansion, testing. |
-
 ## Topology
 
 Each gate has a **display GPU** (small, permanent) for desktop/lightweight ML,
@@ -28,7 +11,7 @@ the HBM2 test bench where the hotSpring team works.
 
 | Node | CPU | Display GPU | Work GPU / HBM2 | NPU | RAM | Storage | OS | Role |
 |------|-----|-------------|-----------------|-----|-----|---------|----|----|
-| **northGate** | AMD **Ryzen 9 9950X3D** (16c/32t) | — | **RTX 5090** (32 GB GDDR7) | — | **96 GB DDR5-5600** (2×48 G.Skill) | 4 TB SN850X + 1 TB 990 Pro + 4 TB 990 Pro = **8.2 TB NVMe** | Win 11 Pro | Flagship AI/LLM compute, main hub |
+| **northGate** | Intel **i9-14900K** | — | **RTX 5090** | — | **192 GB DDR5** | 1 TB 990 Pro + 4 TB 990 EVO | (TBD) | Flagship AI/LLM compute, main hub |
 | **southGate** | Ryzen **5800X3D** | **RTX 4060** | swappable | — | **128 GB DDR4** | 1 TB 990 EVO (Win) + 4 TB 990 EVO (Linux) | Win + Linux | Gaming + heavy compute |
 | **eastGate** | Intel **i9-12900** | **RTX 4070** | — | **1× Akida** | **32 GB DDR5-4800** | 2 TB 990 EVO Plus | (TBD) | Utility compute + neuromorphic |
 | **strandGate** | **Dual EPYC 7452** (64c) | — | **RTX 3090** + **RX 6950 XT** | **1× Akida** | **256 GB ECC DDR4** | 2×2 TB + 4×4 TB NVMe + HDD pool | Pop!_OS | Bioinformatics, multi-GPU |

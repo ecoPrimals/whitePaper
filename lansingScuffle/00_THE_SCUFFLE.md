@@ -108,7 +108,7 @@ day one.
 - **Adjacent to railroad tracks** — NS South Yard nearby, Cavanaugh Rd
   rail corridor runs along the building's east/south edge
 - **~1.5 miles** from the current ecoPrimals cluster
-  (House 1 (Brain Side) / House 2 (South Pole))
+  (4422 Southgate / 641 Samantha)
 - **Federal Opportunity Zone** — South Cedar Corridor
 
 ---
@@ -116,7 +116,7 @@ day one.
 ## The Constrained Evolution Thesis
 
 The ecosystem has been growing silicon in constrained environments since
-gen1. The basement HPC cluster at House 2 (South Pole) was the first: eleven
+gen1. The basement HPC cluster at 641 Samantha was the first: eleven
 machines, Cat6e ethernet, 10G backbone switch, an AMD 9950X3D running
 lattice QCD next to a Titan V running WDM transport simulations. The
 constraints — residential power, residential cooling, residential
@@ -196,7 +196,7 @@ See `07_PREPOP_TIMELINE.md` for the detailed phase breakdown.
 
 ## Phase 0 Is Always Residential
 
-house1 (House 1 (Brain Side)) + house2 (House 2 (South Pole)) remain the fallback and
+house1 (4422 Southgate) + house2 (641 Samantha) remain the fallback and
 the proving ground. The building is additive, never replacement.
 
 If the building lease falls through, the ecosystem continues from the

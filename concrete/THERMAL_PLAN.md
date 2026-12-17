@@ -10,7 +10,7 @@
 
 ```
 ┌─────────────────┐          ┌─────────────┐          ┌─────────────────┐
-│  House 2 (South Pole)   │◄── 10G ──►│   GARAGE    │◄── 10G? ──►│ House 1 (Brain Side)  │
+│  641 Samantha   │◄── 10G ──►│   GARAGE    │◄── 10G? ──►│ 4422 Southgate  │
 │  Ave, Lansing   │  fiber    │ (Southgate) │           │  Ave, Lansing   │
 │                 │           │             │           │                 │
 │ Current compute │           │ FUTURE      │           │ Living / other  │
